@@ -1,0 +1,45 @@
+{
+ "ten": "Hội Đồng Phạm",
+ "phuDe": "Một năm mang tên người khác",
+ "moTa": "Drama tài phiệt: cô gái quán trà sữa đóng thế một tiểu thư trong một năm, kèm theo cả hôn ước.",
+ "nguon": "artos07/story/ten-nguoi-khac",
+ "toi": "Clevia",
+ "phan": [
+  {
+   "ten": "Phần 1 · Vào vai",
+   "tu": 1,
+   "den": 6
+  },
+  {
+   "ten": "Phần 2 · Lọt vai",
+   "tu": 7,
+   "den": 12
+  },
+  {
+   "ten": "Phần 3 · Rạn",
+   "tu": 13,
+   "den": 18
+  },
+  {
+   "ten": "Phần 4 · Đêm đính hôn",
+   "tu": 19,
+   "den": 24
+  }
+ ],
+ "mau": {
+  "Clevia": "#a3243f",
+  "Leon": "#4a5a8a",
+  "Luke": "#3a8fc9",
+  "Silas": "#3f9b6e",
+  "Lysandra": "#7a4fa8",
+  "Kaiden": "#a0763b",
+  "Nipharie": "#d06a9a",
+  "Mary": "#c88a2a",
+  "Noah": "#e0603a",
+  "Noid": "#2fa3a0",
+  "Sylvie": "#d98a1c",
+  "Riina": "#b04fc4"
+ },
+ "css": "body{--acc:light-dark(#9b1f3d,#e0607a);--sky:light-dark(#1b1a2b,#0c0b14);--me:light-dark(#9b1f3d,#a8344f);--bg:light-dark(#f6f3ee,#14121a);--card:light-dark(#fffdf9,#1e1b25);--line:light-dark(#e6dfd3,#2c2834);--bub:light-dark(#efe9df,#2a2632)}",
+ "an": []
+}

@@ -1,0 +1,43 @@
+{
+ "ten": "After Curfew",
+ "phuDe": "Tòa B · ký túc xá · sau mười giờ",
+ "moTa": "Romance slow-burn ký túc xá: chín người, một tòa nhà, thang máy hỏng từ năm 2023.",
+ "nguon": "artos07/story/after-curfew",
+ "toi": "Clevia",
+ "phan": [
+  {
+   "ten": "Phần 1 · Quen",
+   "tu": 1,
+   "den": 5
+  },
+  {
+   "ten": "Phần 2 · Gần",
+   "tu": 6,
+   "den": 10
+  },
+  {
+   "ten": "Phần 3 · Rối",
+   "tu": 11,
+   "den": 15
+  },
+  {
+   "ten": "Phần 4 · Nói",
+   "tu": 16,
+   "den": 20
+  }
+ ],
+ "mau": {
+  "Silas": "#3f9b6e",
+  "Leon": "#6b7fd7",
+  "Luke": "#3a8fc9",
+  "Clevia": "#c8264f",
+  "Riina": "#b04fc4",
+  "Sylvie": "#d98a1c",
+  "Selina": "#8a8f99",
+  "Noah": "#e0603a",
+  "Noid": "#2fa3a0",
+  "Kaiden": "#a0763b"
+ },
+ "css": "",
+ "an": []
+}

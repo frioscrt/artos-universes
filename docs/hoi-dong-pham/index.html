@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hội Đồng Phạm</title>
+<meta name="description" content="Drama tài phiệt: cô gái quán trà sữa đóng thế một tiểu thư trong một năm, kèm theo cả hôn ước.">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-t=light]{color-scheme:light}body[data-t=dark]{color-scheme:dark}
+body{
+  --bg:light-dark(#f5f2f8,#17131f);--ink:light-dark(#241d2e,#ebe5f3);--soft:light-dark(#6c6278,#a79eb5);
+  --line:light-dark(#e2dbea,#2c2537);--card:light-dark(#ffffff,#211b2c);--acc:light-dark(#c8264f,#ff6b7f);
+  --win:#ffd98a;--sky:light-dark(#2a2140,#0d0a14);--bub:light-dark(#ece6f3,#2a2337);--me:light-dark(#c8264f,#d2405a);
+  --fs:18px;
+}
+body[data-c="1"]{--fs:16px}body[data-c="3"]{--fs:20px}body[data-c="4"]{--fs:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+a{color:inherit}
+[hidden]{display:none!important}
+
+/* Bìa + mục lục */
+#home{min-height:100vh}
+.cover{background:var(--sky);color:#f3eefa;position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top) + 28px) 20px 0}
+.cover h1{font:600 clamp(40px,11vw,60px)/1.02 Literata,Georgia,serif;margin:0;letter-spacing:-.01em}
+.cover p{margin:8px 0 0;color:#c9bfd8;font-size:15px}
+.cover svg{display:block;width:100%;max-width:520px;height:auto;margin:18px auto 0}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.resume{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin:-26px 0 8px;position:relative;
+  background:var(--acc);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 8px 24px rgb(0 0 0/.25);min-height:56px}
+.resume b{display:block;font-size:17px}.resume small{opacity:.85;font-size:13px}
+.resume .arr{margin-inline-start:auto;font-size:22px}
+.part{font:600 13px/1 "Be Vietnam Pro",sans-serif;color:var(--soft);margin:28px 4px 10px}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.toc button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;text-align:start;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:60px}
+.toc .n{font:600 22px/1 Literata,serif;color:var(--acc)}
+.toc .t{font-weight:500;font-size:16px;line-height:1.3}
+.toc .m{font-size:13px;color:var(--soft)}
+.toc .st{font-size:12px;color:var(--soft);white-space:nowrap}
+.toc .st.on{color:var(--acc);font-weight:500}
+.foot{color:var(--soft);font-size:13px;text-align:center;padding:28px 0 calc(env(safe-area-inset-bottom) + 28px)}
+
+/* Thanh trên khi đọc */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);transition:transform .25s}
+.bar.away{transform:translateY(-100%)}
+.bar .in{display:flex;align-items:center;gap:4px;max-width:720px;margin:0 auto;padding:0 6px;height:52px}
+.bar .ti{flex:1;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prog{height:2px;background:var(--acc);width:0}
+
+/* Bảng chỉnh */
+.panel{position:fixed;inset:auto 0 0 0;z-index:9;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+  padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);box-shadow:0 -10px 30px rgb(0 0 0/.25);max-width:640px;margin:0 auto}
+.panel h3{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-bottom:16px;background:var(--bg);padding:4px;border-radius:12px}
+.seg button{min-height:44px;border-radius:9px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.shade{position:fixed;inset:0;z-index:8;background:rgb(0 0 0/.35)}
+
+/* Chương */
+article{max-width:34em;margin:0 auto;padding:28px 20px 12px;font:var(--fs)/1.75 Literata,Georgia,serif}
+article .kick{font:500 13px/1 "Be Vietnam Pro",sans-serif;color:var(--acc);margin:12px 0 10px}
+article h2{font:600 clamp(28px,7.5vw,40px)/1.12 Literata,Georgia,serif;margin:0 0 28px}
+article p{margin:0 0 1em;hyphens:manual}
+article hr{border:0;height:auto;margin:2em 0;text-align:center;color:var(--soft)}
+article hr::after{content:"·  ·  ·";letter-spacing:.3em}
+article blockquote{margin:1em 0;padding-inline-start:14px;border-inline-start:3px solid var(--line);color:var(--soft)}
+
+/* Nhóm chat */
+.chat{font:15.5px/1.45 "Be Vietnam Pro",system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:12px 10px;margin:1.4em -6px;display:flex;flex-direction:column;gap:3px}
+body[data-c="3"] .chat,body[data-c="4"] .chat{font-size:17px}
+.msg{display:flex;flex-direction:column;align-items:flex-start;max-width:84%}
+.msg:not(.cont){margin-top:7px}.msg:first-child{margin-top:0}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.who{font-size:12px;font-weight:700;margin:0 10px 2px;color:var(--c,var(--soft))}
+.bub{background:var(--bub);padding:7px 12px;border-radius:18px;overflow-wrap:anywhere}
+.msg:not(.me).cont .bub{border-top-left-radius:6px}
+.msg.me .bub{background:var(--me);color:#fff}
+.msg.me.cont .bub{border-top-right-radius:6px}
+.msg.me .who{display:none}
+
+/* Cuối chương */
+.next{max-width:34em;margin:8px auto 0;padding:0 20px calc(env(safe-area-inset-bottom) + 40px);display:grid;gap:10px}
+.next button{width:100%;min-height:56px;border-radius:14px;padding:12px 16px;text-align:start;border:1px solid var(--line);background:var(--card)}
+.next .go{background:var(--acc);color:#fff;border:0}
+.next small{display:block;font-size:12px;opacity:.8}.next b{font-weight:500;font-size:16px}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+.cover .hub{display:inline-block;color:#c9bfd8;font-size:13px;text-decoration:none;margin:0 0 14px;padding:6px 0}
+/* Tranh trong chương */
+.tranh{margin:1.6em -12px;padding:0}
+.tranh img{display:block;width:100%;height:auto;border-radius:14px;background:var(--line);cursor:zoom-in}
+.tranh figcaption{font:13px/1.4 "Be Vietnam Pro",sans-serif;color:var(--soft);text-align:center;margin-top:6px}
+.xem{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.92);display:grid;place-items:center;overflow:auto;cursor:zoom-out;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.xem img{max-width:100vw;max-height:100vh;object-fit:contain}
+body{--acc:light-dark(#9b1f3d,#e0607a);--sky:light-dark(#1b1a2b,#0c0b14);--me:light-dark(#9b1f3d,#a8344f);--bg:light-dark(#f6f3ee,#14121a);--card:light-dark(#fffdf9,#1e1b25);--line:light-dark(#e6dfd3,#2c2834);--bub:light-dark(#efe9df,#2a2632)}
+</style>
+</head>
+<body>
+<main id="home">
+  <header class="cover">
+    <a class="hub" href="../">← Artos Universes</a>
+    <h1>Hội Đồng Phạm</h1>
+    <p>Một năm mang tên người khác</p>
+    <svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="350" cy="96" r="16" fill="#f6ecd8" opacity=".9"/><g fill="#f6ecd8" opacity=".55"><circle cx="120" cy="24" r="1.2"/><circle cx="300" cy="40" r="1"/><circle cx="360" cy="80" r="1.3"/><circle cx="210" cy="18" r="1"/><circle cx="20" cy="120" r="1"/></g><rect x="20" y="190" width="50" height="60" fill="#221c2e"/><rect x="26" y="202" width="5" height="8" fill="#3a3048"/><rect x="36" y="202" width="5" height="8" fill="#e9c27a"/><rect x="46" y="202" width="5" height="8" fill="#3a3048"/><rect x="56" y="202" width="5" height="8" fill="#e9c27a"/><rect x="26" y="218" width="5" height="8" fill="#3a3048"/><rect x="36" y="218" width="5" height="8" fill="#3a3048"/><rect x="46" y="218" width="5" height="8" fill="#e9c27a"/><rect x="56" y="218" width="5" height="8" fill="#3a3048"/><rect x="26" y="234" width="5" height="8" fill="#e9c27a"/><rect x="36" y="234" width="5" height="8" fill="#3a3048"/><rect x="46" y="234" width="5" height="8" fill="#e9c27a"/><rect x="56" y="234" width="5" height="8" fill="#e9c27a"/><rect x="78" y="150" width="44" height="100" fill="#221c2e"/><rect x="84" y="162" width="5" height="8" fill="#3a3048"/><rect x="94" y="162" width="5" height="8" fill="#3a3048"/><rect x="104" y="162" width="5" height="8" fill="#e9c27a"/><rect x="84" y="178" width="5" height="8" fill="#3a3048"/><rect x="94" y="178" width="5" height="8" fill="#3a3048"/><rect x="104" y="178" width="5" height="8" fill="#3a3048"/><rect x="84" y="194" width="5" height="8" fill="#3a3048"/><rect x="94" y="194" width="5" height="8" fill="#3a3048"/><rect x="104" y="194" width="5" height="8" fill="#3a3048"/><rect x="84" y="210" width="5" height="8" fill="#e9c27a"/><rect x="94" y="210" width="5" height="8" fill="#3a3048"/><rect x="104" y="210" width="5" height="8" fill="#3a3048"/><rect x="84" y="226" width="5" height="8" fill="#e9c27a"/><rect x="94" y="226" width="5" height="8" fill="#e9c27a"/><rect x="104" y="226" width="5" height="8" fill="#3a3048"/><rect x="130" y="210" width="36" height="40" fill="#221c2e"/><rect x="136" y="222" width="5" height="8" fill="#3a3048"/><rect x="146" y="222" width="5" height="8" fill="#e9c27a"/><rect x="156" y="222" width="5" height="8" fill="#3a3048"/><rect x="136" y="238" width="5" height="8" fill="#3a3048"/><rect x="146" y="238" width="5" height="8" fill="#3a3048"/><rect x="156" y="238" width="5" height="8" fill="#3a3048"/><rect x="176" y="60" width="58" height="190" fill="#2b2238"/><rect x="182" y="72" width="5" height="8" fill="#e9c27a"/><rect x="192" y="72" width="5" height="8" fill="#e9c27a"/><rect x="202" y="72" width="5" height="8" fill="#e9c27a"/><rect x="212" y="72" width="5" height="8" fill="#3a3048"/><rect x="222" y="72" width="5" height="8" fill="#3a3048"/><rect x="182" y="88" width="5" height="8" fill="#e9c27a"/><rect x="192" y="88" width="5" height="8" fill="#3a3048"/><rect x="202" y="88" width="5" height="8" fill="#3a3048"/><rect x="212" y="88" width="5" height="8" fill="#e9c27a"/><rect x="222" y="88" width="5" height="8" fill="#3a3048"/><rect x="182" y="104" width="5" height="8" fill="#3a3048"/><rect x="192" y="104" width="5" height="8" fill="#e9c27a"/><rect x="202" y="104" width="5" height="8" fill="#3a3048"/><rect x="212" y="104" width="5" height="8" fill="#3a3048"/><rect x="222" y="104" width="5" height="8" fill="#3a3048"/><rect x="182" y="120" width="5" height="8" fill="#3a3048"/><rect x="192" y="120" width="5" height="8" fill="#e9c27a"/><rect x="202" y="120" width="5" height="8" fill="#3a3048"/><rect x="212" y="120" width="5" height="8" fill="#e9c27a"/><rect x="222" y="120" width="5" height="8" fill="#3a3048"/><rect x="182" y="136" width="5" height="8" fill="#3a3048"/><rect x="192" y="136" width="5" height="8" fill="#e9c27a"/><rect x="202" y="136" width="5" height="8" fill="#3a3048"/><rect x="212" y="136" width="5" height="8" fill="#e9c27a"/><rect x="222" y="136" width="5" height="8" fill="#3a3048"/><rect x="182" y="152" width="5" height="8" fill="#3a3048"/><rect x="192" y="152" width="5" height="8" fill="#3a3048"/><rect x="202" y="152" width="5" height="8" fill="#3a3048"/><rect x="212" y="152" width="5" height="8" fill="#e9c27a"/><rect x="222" y="152" width="5" height="8" fill="#3a3048"/><rect x="182" y="168" width="5" height="8" fill="#3a3048"/><rect x="192" y="168" width="5" height="8" fill="#3a3048"/><rect x="202" y="168" width="5" height="8" fill="#3a3048"/><rect x="212" y="168" width="5" height="8" fill="#3a3048"/><rect x="222" y="168" width="5" height="8" fill="#3a3048"/><rect x="182" y="184" width="5" height="8" fill="#3a3048"/><rect x="192" y="184" width="5" height="8" fill="#3a3048"/><rect x="202" y="184" width="5" height="8" fill="#e9c27a"/><rect x="212" y="184" width="5" height="8" fill="#3a3048"/><rect x="222" y="184" width="5" height="8" fill="#3a3048"/><rect x="182" y="200" width="5" height="8" fill="#3a3048"/><rect x="192" y="200" width="5" height="8" fill="#3a3048"/><rect x="202" y="200" width="5" height="8" fill="#e9c27a"/><rect x="212" y="200" width="5" height="8" fill="#3a3048"/><rect x="222" y="200" width="5" height="8" fill="#3a3048"/><rect x="182" y="216" width="5" height="8" fill="#e9c27a"/><rect x="192" y="216" width="5" height="8" fill="#3a3048"/><rect x="202" y="216" width="5" height="8" fill="#e9c27a"/><rect x="212" y="216" width="5" height="8" fill="#e9c27a"/><rect x="222" y="216" width="5" height="8" fill="#e9c27a"/><rect x="182" y="232" width="5" height="8" fill="#3a3048"/><rect x="192" y="232" width="5" height="8" fill="#e9c27a"/><rect x="202" y="232" width="5" height="8" fill="#e9c27a"/><rect x="212" y="232" width="5" height="8" fill="#3a3048"/><rect x="222" y="232" width="5" height="8" fill="#3a3048"/><rect x="244" y="170" width="42" height="80" fill="#221c2e"/><rect x="250" y="182" width="5" height="8" fill="#e9c27a"/><rect x="260" y="182" width="5" height="8" fill="#3a3048"/><rect x="270" y="182" width="5" height="8" fill="#3a3048"/><rect x="250" y="198" width="5" height="8" fill="#3a3048"/><rect x="260" y="198" width="5" height="8" fill="#3a3048"/><rect x="270" y="198" width="5" height="8" fill="#3a3048"/><rect x="250" y="214" width="5" height="8" fill="#3a3048"/><rect x="260" y="214" width="5" height="8" fill="#3a3048"/><rect x="270" y="214" width="5" height="8" fill="#3a3048"/><rect x="250" y="230" width="5" height="8" fill="#3a3048"/><rect x="260" y="230" width="5" height="8" fill="#3a3048"/><rect x="270" y="230" width="5" height="8" fill="#e9c27a"/><rect x="294" y="130" width="50" height="120" fill="#221c2e"/><rect x="300" y="142" width="5" height="8" fill="#e9c27a"/><rect x="310" y="142" width="5" height="8" fill="#3a3048"/><rect x="320" y="142" width="5" height="8" fill="#3a3048"/><rect x="330" y="142" width="5" height="8" fill="#3a3048"/><rect x="300" y="158" width="5" height="8" fill="#3a3048"/><rect x="310" y="158" width="5" height="8" fill="#3a3048"/><rect x="320" y="158" width="5" height="8" fill="#e9c27a"/><rect x="330" y="158" width="5" height="8" fill="#3a3048"/><rect x="300" y="174" width="5" height="8" fill="#3a3048"/><rect x="310" y="174" width="5" height="8" fill="#3a3048"/><rect x="320" y="174" width="5" height="8" fill="#3a3048"/><rect x="330" y="174" width="5" height="8" fill="#3a3048"/><rect x="300" y="190" width="5" height="8" fill="#3a3048"/><rect x="310" y="190" width="5" height="8" fill="#3a3048"/><rect x="320" y="190" width="5" height="8" fill="#3a3048"/><rect x="330" y="190" width="5" height="8" fill="#e9c27a"/><rect x="300" y="206" width="5" height="8" fill="#3a3048"/><rect x="310" y="206" width="5" height="8" fill="#3a3048"/><rect x="320" y="206" width="5" height="8" fill="#3a3048"/><rect x="330" y="206" width="5" height="8" fill="#3a3048"/><rect x="300" y="222" width="5" height="8" fill="#3a3048"/><rect x="310" y="222" width="5" height="8" fill="#3a3048"/><rect x="320" y="222" width="5" height="8" fill="#e9c27a"/><rect x="330" y="222" width="5" height="8" fill="#3a3048"/><rect x="300" y="238" width="5" height="8" fill="#e9c27a"/><rect x="310" y="238" width="5" height="8" fill="#e9c27a"/><rect x="320" y="238" width="5" height="8" fill="#e9c27a"/><rect x="330" y="238" width="5" height="8" fill="#e9c27a"/><rect x="352" y="200" width="40" height="50" fill="#221c2e"/><rect x="358" y="212" width="5" height="8" fill="#3a3048"/><rect x="368" y="212" width="5" height="8" fill="#e9c27a"/><rect x="378" y="212" width="5" height="8" fill="#e9c27a"/><rect x="358" y="228" width="5" height="8" fill="#e9c27a"/><rect x="368" y="228" width="5" height="8" fill="#e9c27a"/><rect x="378" y="228" width="5" height="8" fill="#3a3048"/><rect x="200" y="44" width="10" height="16" fill="#2b2238"/><circle cx="205" cy="40" r="2.5" fill="#d4465f"/><rect x="176" y="70" width="58" height="3" fill="#e9c27a" opacity=".8"/><rect x="0" y="250" width="400" height="50" fill="#120f1a"/><g stroke="#e9c27a" stroke-width="1" opacity=".35"><line x1="186" y1="262" x2="224" y2="262"/><line x1="192" y1="272" x2="218" y2="272"/><line x1="198" y1="282" x2="212" y2="282"/><line x1="40" y1="266" x2="70" y2="266"/><line x1="320" y1="270" x2="356" y2="270"/></g></svg>
+  </header>
+  <div class="wrap">
+    <button class="resume" id="resume" hidden></button>
+    <div id="toc"></div>
+    <p class="foot" id="foot"></p>
+  </div>
+</main>
+
+<div id="read" hidden>
+  <div class="bar" id="bar">
+    <div class="in">
+      <button class="ib" id="back" aria-label="Mục lục"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+      <div class="ti" id="ti"></div>
+      <button class="ib" id="aa" aria-label="Chỉnh chữ và nền" style="font:600 17px Literata,serif">Aa</button>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+  <article id="art"></article>
+  <nav class="next" id="nav"></nav>
+</div>
+
+<div class="xem" id="xem" hidden></div>
+<div class="shade" id="shade" hidden></div>
+<section class="panel" id="panel" hidden aria-label="Chỉnh chữ và nền">
+  <h3>Cỡ chữ</h3>
+  <div class="seg" id="sz"></div>
+  <h3>Nền</h3>
+  <div class="seg" id="th"></div>
+</section>
+
+<script>
+{
+const D = {"ten":"Hội Đồng Phạm","khoa":"au-hoi-dong-pham-v1","mau":{"Clevia":"#a3243f","Leon":"#4a5a8a","Luke":"#3a8fc9","Silas":"#3f9b6e","Lysandra":"#7a4fa8","Kaiden":"#a0763b","Nipharie":"#d06a9a","Mary":"#c88a2a","Noah":"#e0603a","Noid":"#2fa3a0","Sylvie":"#d98a1c","Riina":"#b04fc4"},"chuong":[{"id":"ch01","so":1,"ten":"Cô gái trong ảnh","chu":4577,"tranh":9,"html":"\u003cp>Trong điện thoại của Clevia có một ghi chú tên là \u003ci>Không phải mình\u003c/i>.\u003c/p>\n\u003cp>Cô bắt đầu viết nó từ tuần thứ hai đi làm ở quán trà sữa góc phố Cảng, cái tuần mà một chị khách quen cầm cốc trà đào lên, đọc dòng chữ cô vừa viết bằng bút dạ trên nắp, rồi cười bảo &quot;Cảm ơn Clara nhé&quot;. Clevia đã định sửa, nhưng chị ấy đi mất rồi, chỉ còn tiếng chuông gió trên cửa lắc lư một lúc lâu. Tối hôm ấy về nhà, cô mở điện thoại ra, gõ chữ \u003ci>Clara\u003c/i> vào một trang trắng, vì thấy buồn cười, và vì cũng chẳng biết làm gì khác với nó.\u003c/p>\n\u003cp>Bốn tháng sau, cái ghi chú ấy có hai mươi ba dòng.\u003c/p>\n\u003cp>\u003ci>Clara. Cleo. Celia. Em gì ơi. Bạn tóc đen. Bé ca tối. Cô bé hay đứng cạnh máy xay.\u003c/i> Có một dòng chỉ ghi \u003ci>Ê\u003c/i>, vì có một anh khách đã gọi cô đúng như thế, ba lần trong một buổi tối, và lần nào cô cũng quay lại.\u003c/p>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.1.webp\" width=\"1200\" height=\"1097\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cp>Bảng tên cài trên ngực áo đồng phục của quán ghi rõ ràng sáu chữ cái, in hoa, không có dấu. Clevia từng nghĩ có lẽ là tại tên mình khó đọc chăng, rồi cô để ý thấy cái bảng tên của chị Odette, chủ quán, ghi \u003ci>ODETTE\u003c/i> cũng sáu chữ cái, mà khách nào cũng gọi đúng. Từ đó cô thôi nghĩ.\u003c/p>\n\u003cp>Chín giờ bốn mươi tối cuối tháng Tám, quán còn đúng một bàn khách, hai cậu nhóc cấp hai đang cãi nhau về một trận bóng. Clevia lau cái máy xay lần thứ ba trong buổi tối, không phải vì nó bẩn, mà vì lau máy xay là việc duy nhất trong quán chưa có ai làm. Ngoài cửa kính, trời đã chuyển màu từ lúc tám giờ, mây sà xuống thấp, gió từ biển thổi ngược lên phố, làm tấm biển \u003ci>Có điều hoà\u003c/i> treo trước cửa đập vào kính từng nhịp, cạch, cạch.\u003c/p>\n\u003cp>Chuông gió kêu. Có người đẩy cửa bước vào, cao, vai rộng, áo đồng phục trường công Eastmere đã bung một cúc, tay ôm một quả bóng rổ cũ.\u003c/p>\n\u003cp>&quot;Clevia,&quot; Kaiden nói, giơ một tay lên chào. &quot;Như cũ nhé.&quot;\u003c/p>\n\u003cp>Như cũ là trà sữa ít đường, nhiều đá, không trân châu. Kaiden học trên cô một lớp, ở đội bóng rổ, và tuần nào cũng ghé quán hai ba lần đúng vào giờ này, lúc tập xong. Năm ngoái hai người chung một nhóm trực thư viện, nên anh biết tên cô, và đó có lẽ là lý do duy nhất trên đời này khiến anh là người khách duy nhất chưa từng phải nằm trong cái ghi chú kia.\u003c/p>\n\u003cp>&quot;Anh tập muộn thế ạ?&quot;\u003c/p>\n\u003cp>&quot;Huấn luyện viên bảo năm nay là năm cuối của anh, nên phạt cho đáng.&quot; Kaiden đặt quả bóng lên quầy, cằm tì lên quả bóng, nhìn cô làm. &quot;Còn em thì sao, lớp mười một rồi đấy. Vẫn định làm ca tối cả năm à?&quot;\u003c/p>\n\u003cp>&quot;Chắc thế.&quot;\u003c/p>\n\u003cp>&quot;Thế thì anh vẫn có trà sữa uống cả năm.&quot; Anh cười, rồi như vừa nghe lại câu mình nói, anh hắng giọng, ngó lên tấm bảng giá. &quot;Ý anh là, quán này pha ngon. Ngon nhất phố.&quot;\u003c/p>\n\u003cp>Clevia nhìn tấm bảng giá theo anh. Quán này pha trà sữa giống hệt mọi quán khác trên phố, và cả phố Cảng cũng chỉ có hai quán. Cô nghĩ một lúc rồi gật đầu, vì chị Odette đang đứng ngay sau lưng, và vì khen quán thì đằng nào cũng tốt.\u003c/p>\n\u003cp>&quot;Em sẽ nói lại với chị Odette.&quot;\u003c/p>\n\u003cp>Sau lưng cô, chị Odette ho một tiếng rất dài, nghe như vừa nuốt phải một hạt trân châu.\u003c/p>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.2.webp\" width=\"1159\" height=\"1358\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cp>Mười giờ kém năm, trời đổ mưa. Không phải mưa lất phất mà là mưa ào xuống như ai vừa lật cả cái chậu trên đầu phố, nước chảy thành dòng trên kính, tấm biển điều hoà thôi đập vì đã ướt sũng. Hai cậu nhóc cấp hai được bố tới đón bằng xe máy, chui vào áo mưa, đi mất. Kaiden vẫn ngồi đó, cốc trà sữa đã cạn từ lâu, tay xoay quả bóng.\u003c/p>\n\u003cp>Lúc Clevia khoá cửa sau, anh đã đứng sẵn ở hiên trước, chìa ra cho cô một cái ô gấp màu xanh than.\u003c/p>\n\u003cp>&quot;Em cầm đi.&quot;\u003c/p>\n\u003cp>&quot;Thế còn anh?&quot;\u003c/p>\n\u003cp>&quot;Nhà anh gần.&quot; Kaiden chỉ tay về phía cuối phố, chỗ mà Clevia biết chắc là không có nhà ai cả, chỉ có bến xe buýt. &quot;Với lại anh có cái này.&quot;\u003c/p>\n\u003cp>Anh nhấc quả bóng rổ lên, đặt lên đầu, như thể nó là một cái mũ. Rồi trước khi cô kịp nói gì, anh đã chạy ra ngoài mưa, một tay giữ bóng, áo đồng phục dính sát vào lưng chỉ sau ba bước chân.\u003c/p>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.3.webp\" width=\"1200\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cp>Clevia đứng dưới hiên, cầm cái ô, nhìn theo cho tới khi anh rẽ khỏi góc phố. Anh Kaiden tốt bụng thật đấy, cô nghĩ, với ai anh ấy cũng thế này chăng? Rồi cô bật ô lên và đi về, và cô không hề biết rằng bến xe buýt cuối phố Cảng tối hôm ấy đã ngừng chạy từ lúc chín giờ.\u003c/p>\n\u003chr>\n\u003cp>Chuyện nhà Clevia, nói ngắn thì chỉ cần một câu: bố cô đã ký tên vào chỗ không nên ký.\u003c/p>\n\u003cp>Chú Hollis là bạn câu cá của bố từ hồi hai người còn trẻ hơn cô bây giờ. Năm ngoái chú vay một khoản để mua lại con thuyền đánh cá cũ của người ta, ngân hàng cần một người bảo lãnh, và bố cô ký, vì hai mươi năm ngồi chung một cái thuyền thì ai lại đi đọc kỹ giấy tờ của nhau. Tháng Sáu, chú Hollis ra khơi rồi không về nữa. Chú không chết, người ta còn thấy chú ở một thị trấn cảng phía nam, chỉ là chú đã mang theo cả con thuyền, và để lại cho nhà Clevia món nợ có nhiều số không hơn cả số điện thoại nhà cô.\u003c/p>\n\u003cp>Từ đó, nhà cô có một chuyện không ai được nhắc trong bữa cơm. Và vì đó cũng là chuyện duy nhất cả nhà đang nghĩ tới, nên bữa cơm nhà cô dạo này rất yên tĩnh.\u003c/p>\n\u003cp>Tối nay, trên cửa lại có thêm một tờ giấy dán băng keo, mép giấy ướt mưa quăn lên. Clevia đọc dòng chữ in đậm ở trên cùng, \u003ci>THÔNG BÁO LẦN THỨ BA\u003c/i>, rồi gỡ nó xuống, gấp làm tư cho vừa túi áo, vì cô đã gỡ cả tờ lần thứ nhất lẫn lần thứ hai, và mẹ thì chưa thấy tờ nào.\u003c/p>\n\u003cp>Trong bếp, đèn tắt. Mẹ đã đi ngủ. Nồi cơm điện còn cắm, trong nồi còn một lớp cơm cháy mỏng dính dưới đáy, vàng ruộm, giòn. Hình như mẹ lại quên phần cơm cho cô, hoặc mẹ nhớ, nhưng nghĩ con bé ca tối chắc ăn ở quán rồi chăng? Clevia cạy lớp cơm cháy ra, rưới thêm một thìa nước mắm, ngồi ăn ở bàn bếp. Cơm cháy giòn, cũng ngon.\u003c/p>\n\u003cp>Ngoài phòng khách, bố ngồi một mình dưới cái đèn bàn, trước mặt là một xấp giấy và cái máy tính bỏ túi. Bố bấm một phép tính, nhìn kết quả, xoá đi, rồi bấm lại đúng phép tính ấy, chậm hơn, cẩn thận hơn, như thể hy vọng lần này cái máy sẽ nghĩ khác.\u003c/p>\n\u003cp>&quot;Bố ơi,&quot; cô gọi từ bếp. &quot;Bố ăn gì chưa?&quot;\u003c/p>\n\u003cp>&quot;Ăn rồi.&quot; Bố không ngẩng lên. &quot;Con ăn đi.&quot;\u003c/p>\n\u003cp>Clevia ăn hết miếng cơm cháy cuối cùng, rửa bát, rửa luôn cái nồi. Lúc đi ngang qua phòng khách, cô đặt tờ thông báo gấp tư lên góc bàn, cạnh cái máy tính, rồi đi lên phòng. Sau lưng cô, tiếng bấm máy tính ngừng lại một lúc lâu, rồi lại vang lên, tách, tách, tách.\u003c/p>\n\u003chr>\n\u003cp>Chiều hôm sau, người phụ nữ ấy bước vào quán lúc năm giờ mười lăm, đúng lúc Clevia vừa thay tạp dề.\u003c/p>\n\u003cp>Ở Eastmere, người ta không mặc vest màu kem đi giữa tháng Tám. Người ta cũng không đi giày cao gót trên phố Cảng, vì phố Cảng lát đá cuội từ hồi ông nội ai cũng còn bé, và mấy cái khe giữa các viên đá đã nuốt không biết bao nhiêu gót giày. Người phụ nữ này thì làm cả hai việc ấy, đi qua cả con phố mà không vấp lần nào, rồi đứng trước quầy, đọc tấm bảng giá từ trên xuống dưới một lượt, rất chăm chú, như đọc một bản hợp đồng.\u003c/p>\n\u003cp>&quot;Món nào đắt nhất?&quot;\u003c/p>\n\u003cp>&quot;Dạ, trà sữa hoàng gia.&quot; Clevia chỉ lên dòng cuối cùng. &quot;Có kem phô mai với…&quot;\u003c/p>\n\u003cp>&quot;Lấy món đó. Thêm tất cả topping.&quot;\u003c/p>\n\u003cp>&quot;Tất cả ạ?&quot;\u003c/p>\n\u003cp>&quot;Tất cả.&quot; Người phụ nữ mỉm cười. Đó là một nụ cười rất dễ mến, kiểu cười của người bán hàng giỏi, làm cho người đối diện thấy mình vừa được ưu đãi một điều gì đó. Rồi cô ấy hơi cúi xuống, nhìn vào bảng tên trên ngực áo Clevia, và đọc nó lên. &quot;Clevia.&quot;\u003c/p>\n\u003cp>Đúng tên. Đọc tròn vành, không vấp, cả sáu chữ cái.\u003c/p>\n\u003cp>Clevia đứng yên mất một nhịp, tay cầm cái cốc nhựa chưa kịp đặt xuống. Từ hôm qua tới hôm nay, đây là người thứ hai.\u003c/p>\n\u003cp>&quot;Cậu có mười phút không?&quot;\u003c/p>\n\u003cp>&quot;Em đang trong ca ạ.&quot;\u003c/p>\n\u003cp>&quot;Tôi biết.&quot; Người phụ nữ quay sang chị Odette đang đứng ở máy tính tiền, đặt lên quầy một tờ tiền có mệnh giá mà cả buổi tối hôm nay quán cũng không bán đủ. &quot;Chị cho tôi mượn cô bé này mười phút nhé. Không cần thối.&quot;\u003c/p>\n\u003cp>Chị Odette nhìn tờ tiền, nhìn người phụ nữ, nhìn Clevia, rồi cởi luôn cái tạp dề trên người Clevia ra cho nhanh.\u003c/p>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.4.webp\" width=\"1200\" height=\"1097\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003chr>\n\u003cp>Họ ngồi ở cái bàn trong cùng, cạnh cửa sổ nhìn ra bến cảng. Cốc trà sữa hoàng gia thêm tất cả topping đặt giữa bàn, cao tới mức cái ống hút phải cắm nghiêng. Người phụ nữ không đụng tới nó.\u003c/p>\n\u003cp>&quot;Tôi là Lysandra,&quot; cô ấy nói. &quot;Tôi làm môi giới. Nói cho dễ hiểu thì có người cần một thứ, tôi đi tìm thứ đó, rồi lấy tiền của cả hai bên.&quot;\u003c/p>\n\u003cp>&quot;Thế ạ.&quot;\u003c/p>\n\u003cp>&quot;Lần này người ta cần một cô gái.&quot; Lysandra mở cái túi xách da, lấy ra một tấm ảnh, đặt lên bàn, xoay lại cho đúng chiều, rồi đẩy nó về phía Clevia bằng hai đầu ngón tay. &quot;Cô gái này.&quot;\u003c/p>\n\u003cp>Clevia nhìn xuống.\u003c/p>\n\u003cp>Ý nghĩ đầu tiên của cô là có ai đó đã lấy ảnh của mình đi ghép.\u003c/p>\n\u003cp>Trong ảnh là một bữa tiệc, đèn vàng, nền mờ, có một tháp ly thuỷ tinh lấp lánh ở góc. Cô gái đứng giữa ảnh mặc một chiếc váy màu rượu vang, vai trần, tóc màu nâu tro uốn lọn dài quá vai, một tay cầm ly nước cam, tay kia giơ lên cao như đang gọi ai đó ở xa lại. Cô ấy đang cười, miệng cười rộng tới mức thấy cả răng, mắt híp lại, cái kiểu cười của người chẳng cần biết có ai đang nhìn mình hay không, vì lúc nào cũng có người nhìn.\u003c/p>\n\u003cp>Gương mặt ấy là gương mặt của Clevia. Cái mũi, cái cằm, đôi mắt, cả cái cách lông mày bên trái hơi cao hơn bên phải một chút. Cô nhìn thấy nó mỗi sáng trong gương nhà tắm, chỉ có điều gương mặt trong gương nhà tắm thì chưa bao giờ trông như thế này.\u003c/p>\n\u003cp>Ý nghĩ thứ hai của cô là không thể nào. Cô chưa bao giờ có cái váy đó, chưa bao giờ đi tiệc, chưa bao giờ nhuộm tóc. Và cô chắc chắn là cô chưa bao giờ cười như thế, ít nhất là chưa bao giờ trước một cái máy ảnh.\u003c/p>\n\u003cp>Mép phải của tấm ảnh bị cắt, đường cắt hơi lệch, như ai đó đã cầm kéo cắt vội. Ở chỗ đường cắt ấy còn sót lại nửa bờ vai áo khoác đồng phục màu xanh đậm, và một bàn tay con trai đang nắm lấy cổ tay cô gái trong ảnh, giữ chặt, như thể chỉ một giây sau là sẽ kéo cô ấy chạy đi đâu đó.\u003c/p>\n\u003cp>&quot;Chị,&quot; Clevia nói, rồi ngừng lại, vì không biết nên hỏi câu nào trước. Cuối cùng cô hỏi câu mà cô thấy hợp lý nhất. &quot;Chị là lừa đảo ạ?&quot;\u003c/p>\n\u003cp>Lysandra bật cười, cười thật, ngả cả người ra sau ghế.\u003c/p>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.5.webp\" width=\"1159\" height=\"1358\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cp>&quot;Lừa đảo thì phải lấy tiền của cậu trước. Tôi thì định đưa tiền cho cậu.&quot; Cô ấy gõ ngón tay lên tấm ảnh. &quot;Đây không phải cậu. Đây là Renie Delacroix. Con gái duy nhất của nhà Delacroix, ở thủ đô.&quot;\u003c/p>\n\u003cp>Clevia lắc đầu. Cái họ ấy cô không biết.\u003c/p>\n\u003cp>&quot;Không biết cũng được.&quot; Lysandra có vẻ hơi ngạc nhiên, nhưng không phiền lòng. &quot;Thế còn Ravensworth?&quot;\u003c/p>\n\u003cp>Cái đó thì cô biết. Cả Extilz đều biết. Chữ \u003ci>Ravensworth\u003c/i> nằm trên nóc toà nhà cao nhất thủ đô mà tin tức buổi tối lần nào cũng chiếu, nằm trên tấm biển của bến cảng ngay ngoài cửa sổ này, và nằm cả trên cái máy tính bỏ túi của bố cô, ở mặt sau, chữ in nhỏ, đã mờ.\u003c/p>\n\u003cp>&quot;Nhà Delacroix với nhà Ravensworth có một cái hôn ước,&quot; Lysandra nói, giọng đều đều như đọc thực đơn. &quot;Tiểu thư Renie và cậu cả nhà Ravensworth. Lễ đính hôn đặt vào tháng Sáu năm sau, ngay tối sau lễ tốt nghiệp của cậu ấy. Hai tập đoàn sẽ thành một. Cả nước đang chờ.&quot;\u003c/p>\n\u003cp>&quot;Thế thì liên quan gì tới em ạ?&quot;\u003c/p>\n\u003cp>&quot;Liên quan ở chỗ tiểu thư Renie hiện giờ đang đi vắng.&quot;\u003c/p>\n\u003cp>&quot;Đi vắng là đi đâu?&quot;\u003c/p>\n\u003cp>&quot;Câu đó không nằm trong giá,&quot; Lysandra nói, vẫn cười, nhưng lần này nụ cười không lên tới mắt. &quot;Điều cậu cần biết là cô ấy sẽ đi vắng khoảng một năm. Và trong một năm đó, nhà Delacroix cần một người. Một người đi học thay cô ấy ở học viện Valcrest, sống trong nhà cô ấy, ngồi vào chỗ của cô ấy ở bàn ăn, và giữ cái hôn ước ấy cho tới tối đính hôn. Sau đó thì việc của cậu xong.&quot;\u003c/p>\n\u003cp>Clevia nhìn tấm ảnh, rồi nhìn ra ngoài cửa sổ. Ngoài bến cảng, mấy con mòng biển đang tranh nhau một cái gì đó trên mạn thuyền. Cô nghĩ có lẽ mình đang mơ chăng, một giấc mơ rất dài, rất chi tiết, có cả mùi kem phô mai.\u003c/p>\n\u003cp>&quot;Sao lại là em?&quot;\u003c/p>\n\u003cp>&quot;Vì cậu giống.&quot; Lysandra nói như thể đó là câu trả lời hiển nhiên nhất trên đời. &quot;Tôi tìm bốn tháng nay, xem ảnh của gần ba trăm cô gái ở khắp Extilz. Có người giống cái mũi, có người giống đôi mắt, có người giống tới tám phần nhưng lại cao hơn nửa cái đầu.&quot; Cô ấy lấy điện thoại ra, mở một bức ảnh, xoay màn hình về phía Clevia. &quot;Rồi tôi thấy cái này.&quot;\u003c/p>\n\u003cp>Đó là ảnh của một cặp đôi nào đó check-in ở quán, hai cốc trà đào giơ lên cao trước ống kính. Ở góc ảnh, phía sau quầy, mờ mờ, bị một cái cốc che mất nửa mặt, là Clevia, đang cúi đầu lau cái máy xay.\u003c/p>\n\u003cp>&quot;Cậu là người duy nhất trong ba trăm người mà tôi phải phóng to ảnh lên mới nhìn thấy được,&quot; Lysandra nói.\u003c/p>\n\u003cp>Clevia nhìn bức ảnh mờ ấy một lúc, rồi gật đầu.\u003c/p>\n\u003cp>&quot;Thế thì đúng là em rồi.&quot;\u003c/p>\n\u003cp>Lysandra nhìn cô, chớp mắt một cái, rồi phá lên cười lần thứ hai.\u003c/p>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.6.webp\" width=\"1200\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003chr>\n\u003cp>Phần còn lại của mười phút, Lysandra nói gần như một mình. Cô ấy nói như người ta mặc cả ở chợ, đưa ra một điều, nghe phản ứng, rồi đưa ra điều tiếp theo.\u003c/p>\n\u003cp>Món nợ của nhà Clevia, cô ấy biết. Biết cả con số, chính xác tới hàng đơn vị, biết cả tên chú Hollis. Nhà Delacroix sẽ trả hết, trong tuần này, và trả thêm cho cô một khoản mỗi tháng, gửi thẳng về cho bố mẹ cô. Chỗ ăn, chỗ ở, đồng phục, sách vở, học phí ở Valcrest, tất cả đều có người lo.\u003c/p>\n\u003cp>&quot;Đổi lại thì cậu phải làm Renie,&quot; Lysandra nói, rồi giơ ngón tay lên đếm. &quot;Một, nhuộm tóc. Nâu tro, giống trong ảnh. Hai, nói to lên. Renie nói một câu là cả phòng phải quay lại. Ba, cười nhiều. Cười như trong ảnh ấy, thấy cả răng. Bốn, Renie gọi bạn bè trống không, gọi người lớn thì gọi cho có lệ.&quot; Cô ấy dừng lại ở ngón tay thứ năm, nhìn thẳng vào Clevia. &quot;Và năm, không bao giờ nói 'ạ'.&quot;\u003c/p>\n\u003cp>Clevia ngẩn ra.\u003c/p>\n\u003cp>&quot;Không bao giờ ạ?&quot;\u003c/p>\n\u003cp>Lysandra không nói gì, chỉ chĩa thẳng ngón tay thứ năm ấy vào cô.\u003c/p>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.7.webp\" width=\"1200\" height=\"1200\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cp>Clevia mím môi lại.\u003c/p>\n\u003cp>&quot;Chữ đó,&quot; Lysandra nói, &quot;từ lúc tôi bước vào quán tới giờ, cậu nói sáu lần rồi. Renie Delacroix cả đời chưa nói chữ đó với ai, kể cả với bố mẹ cô ấy. Cậu mà nói nó ở Valcrest một lần thôi là có người quay lại nhìn đấy.&quot; Cô ấy ngừng một chút, rồi nói thêm, giọng nhẹ hơn, như thể chỉ là nhắc lại một điều vụn vặt. &quot;Mà ở Valcrest thì lúc nào cũng có người nhìn. Cả trường nhìn Renie, mỗi ngày. Cậu phải quen với cái đó.&quot;\u003c/p>\n\u003cp>Cả trường nhìn.\u003c/p>\n\u003cp>Clevia không nói gì. Trong lồng ngực cô có một thứ gì đó vừa cựa mình, nhỏ thôi, như một con cá quẫy đuôi dưới mặt nước rồi lặn mất. Cô không biết gọi nó là gì. Bị cả một ngôi trường nhìn mỗi ngày, mà lại nhìn bằng tên của một người khác, thì có gì đáng để mong cơ chứ?\u003c/p>\n\u003cp>&quot;Tối nay tôi qua nhà cậu,&quot; Lysandra nói, đứng dậy, cài lại cúc áo vest. &quot;Tôi nói chuyện với bố mẹ cậu. Còn cậu thì nghĩ đi. Cái gì cũng có giá cả, và giá của lời mời này là cậu phải trả lời tôi trước mười giờ sáng mai.&quot; Cô ấy đẩy cốc trà sữa hoàng gia, vẫn còn nguyên, sang phía Clevia. &quot;Cái này cho cậu. Coi như tôi bớt giá, vì cậu dễ thương.&quot;\u003c/p>\n\u003cp>Rồi cô ấy đi, gót giày gõ trên sàn gạch, chuông gió kêu một hồi, và đi qua cả con phố lát đá cuội mà vẫn không vấp lần nào.\u003c/p>\n\u003cp>Tấm ảnh vẫn nằm lại trên bàn.\u003c/p>\n\u003chr>\n\u003cp>Tối hôm ấy, Lysandra ngồi ở phòng khách nhà Clevia bốn mươi phút.\u003c/p>\n\u003cp>Clevia không được gọi ra. Cô ngồi trên giường trong phòng mình, lưng dựa vào bức tường mỏng ngăn với phòng khách, và nghe. Cô không nghe rõ từng chữ, chỉ nghe được giọng Lysandra, đều và mềm như ở quán, giọng bố trầm và ngắt quãng, và giọng mẹ, mỗi lúc một to hơn. Có một lúc ba người cùng im lặng rất lâu. Rồi mẹ hỏi một câu mà lần này Clevia nghe rõ.\u003c/p>\n\u003cp>&quot;Thế người ta có trả trước không?&quot;\u003c/p>\n\u003cp>Không ai hỏi cô có muốn hay không. Clevia nghĩ một lúc, rồi tự thấy cũng không lạ lắm. Ở nhà này, những câu hỏi về cô thường được trả lời trước khi có ai kịp hỏi cô.\u003c/p>\n\u003cp>Điện thoại trên gối rung lên. Nipharie.\u003c/p>\n\u003cp>\u003ci>Clevia ơiiii\u003c/i>\u003c/p>\n\u003cp>\u003ci>mai đi đăng ký lớp học thêm văn ko\u003c/i>\u003c/p>\n\u003cp>\u003ci>lớp cô Yvonne á\u003c/i>\u003c/p>\n\u003cp>\u003ci>nghe bảo năm nay cô bớt dữ rồi\u003c/i>\u003c/p>\n\u003cp>\u003ci>xạo đấy, cô dữ y chang, nhưng đi chung cho có bạn\u003c/i>\u003c/p>\n\u003cp>Clevia nhìn màn hình. Cô và Nipharie ngồi cạnh nhau từ năm lớp tám, cái năm Nipharie chuyển tới Eastmere, chọn bừa một chỗ trống ở bàn cuối, rồi quay sang hỏi &quot;cậu có bút xoá không&quot; như thể hai đứa đã quen nhau từ kiếp trước. Từ đó tới giờ, Nipharie là người duy nhất trong trường chưa bao giờ phải hỏi lại tên cô.\u003c/p>\n\u003cp>Cô bắt đầu gõ.\u003c/p>\n\u003cp>\u003ci>Nip, tớ kể cái này cậu đừng hét nhé. Có một chị tới quán, chị ấy bảo tớ giống hệt một tiểu thư ở thủ đô, và chị ấy muốn tớ\u003c/i>\u003c/p>\n\u003cp>Ngón tay cô dừng lại trên màn hình. Lysandra không nói thẳng câu nào như &quot;không được kể cho ai&quot;, nhưng cô ấy cũng chẳng cần phải nói. Một người đi tìm suốt bốn tháng, xem ba trăm bức ảnh, biết cả tên chú Hollis, thì chắc chắn là đã tính tới cả chuyện cô có một người bạn thân tên là Nipharie rồi chăng.\u003c/p>\n\u003cp>Cô xoá từng chữ, từ cuối về đầu. Đúng lúc ấy, Nipharie gửi tới một tấm ảnh.\u003c/p>\n\u003cp>Là ảnh chụp màn hình tin tức buổi tối. Một chàng trai đứng trước một toà nhà kính, mặc vest đen, tóc đen, mắt tối như mặt biển lúc trời sắp bão, đứng cạnh một người đàn ông lớn tuổi, hai người cách nhau đúng một bước chân, và lạnh như nhau. Dòng chữ chạy bên dưới: \u003ci>Tập đoàn Ravensworth xác nhận lễ đính hôn của người thừa kế vào tháng Sáu năm sau.\u003c/i>\u003c/p>\n\u003cp>\u003ci>ê nhìn thiếu gia nhà này đi\u003c/i>\u003c/p>\n\u003cp>\u003ci>đẹp trai mà mặt như muốn kiện cả thế giới\u003c/i>\u003c/p>\n\u003cp>\u003ci>tớ cá cô nào lấy anh này là cả năm ko được cười cái nào\u003c/i>\u003c/p>\n\u003cp>Clevia phóng to tấm ảnh. Chàng trai trong ảnh không nhìn vào ống kính mà nhìn đi đâu đó bên cạnh, như thể việc phải đứng đây là một thứ thủ tục anh ta đã quen làm, và đã chán làm. Cô nhìn gương mặt ấy rất lâu. Có lẽ đây là người mà cô sẽ phải gọi là vị hôn phu chăng?\u003c/p>\n\u003cp>\u003ci>Ừ,\u003c/i> cô gõ. \u003ci>Đẹp thật.\u003c/i>\u003c/p>\n\u003cp>Màn hình im đúng ba giây.\u003c/p>\n\u003cp>\u003ci>????\u003c/i>\u003c/p>\n\u003cp>\u003ci>cậu mà cũng khen trai??\u003c/i>\u003c/p>\n\u003cp>\u003ci>ai đây\u003c/i>\u003c/p>\n\u003cp>\u003ci>ai đang cầm máy đây\u003c/i>\u003c/p>\n\u003cp>\u003ci>trả Clevia lại đây\u003c/i>\u003c/p>\n\u003cp>Clevia úp điện thoại xuống gối, và lần đầu tiên trong cả buổi tối, cô bật cười thành tiếng.\u003c/p>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.8.webp\" width=\"1200\" height=\"600\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003chr>\n\u003cp>Mười một giờ, phòng khách tắt đèn. Chỉ còn đèn bếp sáng.\u003c/p>\n\u003cp>Lúc Clevia xuống, Lysandra đang ngồi một mình ở bàn bếp, đúng cái ghế cô đã ngồi ăn cơm cháy tối hôm qua. Bố mẹ cô đã về phòng. Trên bàn có một xấp giấy dày, bìa xanh nhạt, mở sẵn ở trang cuối, và một cây bút máy nắp vàng đặt ngay ngắn bên cạnh, như thể nó đã chờ ở đó từ lâu.\u003c/p>\n\u003cp>&quot;Tôi tưởng mai cậu mới trả lời,&quot; Lysandra nói, không có vẻ gì là ngạc nhiên.\u003c/p>\n\u003cp>&quot;Bố mẹ em đồng ý rồi đúng không?&quot;\u003c/p>\n\u003cp>&quot;Đồng ý từ phút thứ mười hai.&quot; Lysandra rót cho cô một cốc nước lọc, bằng cái cốc của nhà cô, như thể đây là bếp nhà cô ấy. &quot;Nhưng tôi không làm hợp đồng với bố mẹ cậu. Người phải đi là cậu, nên người ký là cậu.&quot;\u003c/p>\n\u003cp>Clevia ngồi xuống. Cô lật lại vài trang của bản hợp đồng, đọc lướt những dòng chữ in nhỏ có chữ \u003ci>bên A\u003c/i>, \u003ci>bên B\u003c/i>, \u003ci>điều khoản bảo mật\u003c/i>, \u003ci>thời hạn: tới hết đêm lễ đính hôn\u003c/i>. Cô không hiểu hết, nhưng cũng hiểu được đủ. Rồi cô lật về trang cuối.\u003c/p>\n\u003cp>Ở trang cuối có hai ô để ký tên. Ô của bên A đã có chữ ký, một nét chữ dài, nghiêng, đẹp, của người nào đó tên là Rophley Delacroix. Ô của bên B còn trống. Phía trên ô trống ấy có một dòng in sẵn, \u003ci>Họ và tên\u003c/i>, và một khoảng trống đủ dài cho hai chữ.\u003c/p>\n\u003cp>Clevia cầm cây bút máy lên, viết vào khoảng trống ấy tên của mình. Một chữ. Sáu chữ cái. Chữ của cô nhỏ, tròn, ngay ngắn, và nằm lọt thỏm ở đầu cái dòng dành cho hai chữ, phía sau là một khoảng trắng dài.\u003c/p>\n\u003cp>Lysandra liếc nhìn dòng chữ ấy.\u003c/p>\n\u003cp>&quot;Cậu không có họ nhỉ.&quot;\u003c/p>\n\u003cp>&quot;Nhà em không có ạ.&quot;\u003c/p>\n\u003cp>Ở Extilz, người ta chỉ có họ khi nhà người ta có một cái gì đó đáng để giữ lại tên: một toà nhà, một tập đoàn, một cái ghế trong quốc hội. Nhà Clevia có một căn nhà hai tầng thuê lại, một món nợ, và một cái máy tính bỏ túi.\u003c/p>\n\u003cp>&quot;Một năm tới thì có,&quot; Lysandra nói, giọng nhẹ tênh, như người ta nói ngày mai trời nắng.\u003c/p>\n\u003cp>Clevia không trả lời. Cô ký vào ô của bên B. Chữ ký của cô cũng nhỏ và tròn, giống hệt cái tên cô vừa viết.\u003c/p>\n\u003cp>Lysandra thu bản hợp đồng lại, kiểm tra trang cuối một lượt, rồi gấp vào túi. Thay vào chỗ đó, cô ấy đặt lên bàn một tờ giấy trắng, trên đó có một chữ ký được in ra từ một tờ giấy khác. Chữ ký ấy to, tròn, đuôi chữ R vòng lên một vòng rất lớn như một sợi ruy băng, và chữ D ở họ thì gạch chân, gạch một nét dài tới tận mép giấy.\u003c/p>\n\u003cp>&quot;Từ mai,&quot; Lysandra nói, &quot;cậu ký thế này.&quot;\u003c/p>\n\u003cp>Clevia nhìn chữ ký ấy một lúc. Rồi cô lật tờ thông báo lần thứ ba của ngân hàng mà cô vẫn để trong túi áo ra, mở phẳng nó lên bàn, và ở mặt sau, cô tập ký.\u003c/p>\n\u003cp>Lần đầu tiên, cái vòng của chữ R bị méo, trông như một quả trứng chiên. Lần thứ hai thì cái gạch chân ngắn quá. Lần thứ ba, cô không nghĩ gì cả, chỉ để tay mình đi theo cái vòng ấy, vòng lên thật cao, rồi kéo một nét dài qua tận mép giấy.\u003c/p>\n\u003cp>Lysandra cúi xuống nhìn, rồi nhìn lên cô, lông mày nhướng lên một chút.\u003c/p>\n\u003cp>&quot;Nhanh đấy.&quot;\u003c/p>\n\u003cp>Clevia nhìn ba chữ ký trên mặt sau tờ giấy nợ của nhà mình. Chữ ký thứ ba giống hệt chữ ký trong ảnh. Nó to, tròn, và ồn ào, nếu một chữ ký có thể ồn ào, và trông chẳng giống chút nào với cái tên nhỏ xíu nằm lọt thỏm ở đầu dòng mà cô vừa viết vào hợp đồng.\u003c/p>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.9.webp\" width=\"1159\" height=\"1358\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cp>&quot;À, còn một chuyện.&quot; Lysandra đã đứng dậy, đã khoác túi lên vai, đã đi được nửa đường ra tới cửa thì quay lại, như vừa nhớ ra một điều chẳng mấy quan trọng. &quot;Cậu cả nhà Ravensworth ghét Renie lắm. Hai người gặp nhau từ bé, mà chưa nói với nhau được ba câu tử tế. Nên cậu cứ yên tâm, phần yêu đương thì không cần phải diễn.&quot;\u003c/p>\n\u003cp>Clevia nhớ lại tấm ảnh Nipharie vừa gửi, gương mặt như muốn kiện cả thế giới, đôi mắt nhìn đi chỗ khác.\u003c/p>\n\u003cp>&quot;Thế thì tốt quá ạ.&quot;\u003c/p>\n\u003cp>Lysandra đứng ở cửa, không nói gì, chỉ giơ lên một ngón tay.\u003c/p>\n\u003cp>Clevia mím môi.\u003c/p>\n\u003cp>Cửa đóng lại. Ngoài kia, trời lại bắt đầu mưa, mưa nhỏ, rơi lộp độp trên mái hiên. Ở góc bếp, cái ô gấp màu xanh than của Kaiden vẫn dựng cạnh tủ lạnh, chưa khô hẳn, dưới chân nó là một vũng nước nhỏ. Clevia nhìn nó, và nhớ ra rằng từ ngày mai, cô sẽ không còn đứng sau quầy ở quán trà sữa góc phố Cảng nữa, để anh ấy ghé qua lấy lại.\u003c/p>\n\u003cp>Cô cầm điện thoại lên, mở cái ghi chú tên là \u003ci>Không phải mình\u003c/i>, kéo xuống tận cùng, tới dòng thứ hai mươi ba. Rồi cô gõ thêm dòng thứ hai mươi tư.\u003c/p>\n\u003cp>\u003ci>Renie.\u003c/i>\u003c/p>"}],"phan":[{"ten":"Phần 1 · Vào vai","tu":1,"den":6}],"dung":"2026-12-17"};
+const MAU = D.mau || {};
+const $ = (s) => document.querySelector(s);
+const K = D.khoa;
+let S = {};
+try { S = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
+S.pos = S.pos || {}; S.c = S.c || '2'; S.t = S.t || 'auto';
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+
+const ap = () => {
+  document.body.dataset.c = S.c;
+  if (S.t === 'auto') delete document.body.dataset.t; else document.body.dataset.t = S.t;
+};
+ap();
+
+
+const tim = (id) => D.chuong.find((c) => c.id === id);
+const phut = (n) => Math.max(1, Math.round(n / 230));
+
+function home() {
+  $('#read').hidden = true; $('#home').hidden = false;
+  document.title = D.ten;
+  const last = S.last && tim(S.last);
+  const r = $('#resume');
+  if (last) {
+    const p = Math.round((S.pos[last.id] || 0) * 100);
+    r.hidden = false;
+    r.innerHTML = `<span><small>Đọc tiếp</small><b>Chương ${last.so}: ${last.ten}</b><small>${p >= 98 ? 'Đã đọc hết' : 'Đã đọc ' + p + '%'}</small></span><span class="arr">→</span>`;
+    r.onclick = () => { location.hash = p >= 98 && tim(nextId(last.id)) ? nextId(last.id) : last.id; };
+  } else {
+    r.hidden = false;
+    const f = D.chuong[0];
+    r.innerHTML = `<span><small>Bắt đầu đọc</small><b>Chương 1: ${f.ten}</b></span><span class="arr">→</span>`;
+    r.onclick = () => { location.hash = f.id; };
+  }
+  let h = '';
+  const nhom = D.phan.length ? D.phan : [{ ten: '', tu: 1, den: 999 }];
+  for (const p of nhom) {
+    const ds = D.chuong.filter((c) => c.so >= p.tu && c.so <= p.den);
+    if (!ds.length) continue;
+    h += (p.ten ? `<h2 class="part">${p.ten}</h2>` : '') + '<ol class="toc">' + ds.map((c) => {
+      const v = S.pos[c.id];
+      const st = v == null ? '' : v >= .98 ? '<span class="st">Đã đọc</span>' : `<span class="st on">${Math.round(v * 100)}%</span>`;
+      return `<li><button data-id="${c.id}"><span class="n">${c.so}</span><span><span class="t">${c.ten}</span><br><span class="m">${phut(c.chu)} phút đọc</span></span>${st}</button></li>`;
+    }).join('') + '</ol>';
+  }
+  $('#toc').innerHTML = h;
+  $('#foot').textContent = `${D.chuong.length} chương · cập nhật ${D.dung.split('-').reverse().join('/')}`;
+  window.scrollTo(0, 0);
+}
+
+const nextId = (id) => { const i = D.chuong.findIndex((c) => c.id === id); return D.chuong[i + 1] ? D.chuong[i + 1].id : null; };
+
+let cur = null, busy = false;
+function read(id) {
+  const c = tim(id);
+  if (!c) return home();
+  cur = c;
+  $('#home').hidden = true; $('#read').hidden = false;
+  document.title = `Chương ${c.so}: ${c.ten} · ${D.ten}`;
+  $('#ti').textContent = `Chương ${c.so} · ${c.ten}`;
+  $('#art').innerHTML = `<div class="kick">Chương ${c.so}</div><h2>${c.ten}</h2>` + c.html;
+  for (const m of document.querySelectorAll('.msg')) { const k = MAU[m.dataset.ai]; if (k) m.style.setProperty('--c', k); }
+  const i = D.chuong.indexOf(c), tr = D.chuong[i - 1], sa = D.chuong[i + 1];
+  $('#nav').innerHTML =
+    (sa ? `<button class="go" data-id="${sa.id}"><small>Chương sau</small><b>${sa.so}. ${sa.ten}</b></button>` : `<button data-home="1"><small>Hết chương mới nhất</small><b>Về mục lục</b></button>`) +
+    (tr ? `<button data-id="${tr.id}"><small>Chương trước</small><b>${tr.so}. ${tr.ten}</b></button>` : '');
+  S.last = c.id; save();
+  $('#bar').classList.remove('away');
+  const v = S.pos[c.id] || 0;
+  busy = true;
+  const go = () => {
+    if (cur !== c) return;
+    const H = document.documentElement.scrollHeight - innerHeight;
+    window.scrollTo(0, v > 0 && v < .98 ? v * H : 0);
+  };
+  requestAnimationFrame(() => { go(); setTimeout(() => { busy = false; tick(); }, 600); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (busy) go(); });
+}
+
+let lastY = 0, t0 = 0;
+function tick() {
+  if (!cur || $('#read').hidden) return;
+  const H = document.documentElement.scrollHeight - innerHeight;
+  const y = window.scrollY;
+  const v = H > 0 ? Math.min(1, Math.max(0, y / H)) : 1;
+  $('#prog').style.width = (v * 100) + '%';
+  $('#bar').classList.toggle('away', y > lastY + 4 && y > 120);
+  if (y < lastY - 4) $('#bar').classList.remove('away');
+  lastY = y;
+  if (!busy) S.pos[cur.id] = S.pos[cur.id] >= .98 ? 1 : v;
+  const now = Date.now();
+  if (now - t0 > 800) { t0 = now; save(); }
+}
+addEventListener('scroll', tick, { passive: true });
+addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', save);
+
+function route() {
+  const h = location.hash.slice(1);
+  if (h && tim(h)) read(h); else home();
+}
+addEventListener('hashchange', route);
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-id]');
+  if (b) { location.hash = b.dataset.id; return; }
+  if (e.target.closest('button[data-home]')) { history.replaceState(null, '', location.pathname + location.search); home(); }
+});
+$('#back').onclick = () => { save(); history.replaceState(null, '', location.pathname + location.search); home(); };
+
+// Bảng chỉnh
+const CO = [['1', 'Nhỏ'], ['2', 'Vừa'], ['3', 'Lớn'], ['4', 'Rất lớn']];
+const NEN = [['auto', 'Theo máy'], ['light', 'Sáng'], ['dark', 'Tối']];
+function ve() {
+  $('#sz').innerHTML = CO.map(([k, n]) => `<button data-sz="${k}" aria-pressed="${S.c === k}">${n}</button>`).join('');
+  $('#th').innerHTML = NEN.map(([k, n]) => `<button data-th="${k}" aria-pressed="${S.t === k}">${n}</button>`).join('');
+}
+const mo = (on) => { $('#panel').hidden = !on; $('#shade').hidden = !on; if (on) ve(); };
+$('#aa').onclick = () => mo(true);
+$('#shade').onclick = () => mo(false);
+$('#panel').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-sz]'), b = e.target.closest('[data-th]');
+  if (!a && !b) return;
+  const H = document.documentElement.scrollHeight - innerHeight, v = H > 0 ? scrollY / H : 0;
+  if (a) S.c = a.dataset.sz;
+  if (b) S.t = b.dataset.th;
+  save(); ap(); ve();
+  if (a) { const H2 = document.documentElement.scrollHeight - innerHeight; window.scrollTo(0, v * H2); }
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape') mo(false); });
+
+// Chạm tranh để xem to
+document.addEventListener('click', (e) => {
+  const im = e.target.closest('.tranh img');
+  if (im) { const x = $('#xem'); x.innerHTML = `<img src="${im.getAttribute('src')}" alt="">`; x.hidden = false; return; }
+  if (e.target.closest('#xem')) $('#xem').hidden = true;
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#xem').hidden = true; });
+
+route();
+}
+</script>
+</body>
+</html>
