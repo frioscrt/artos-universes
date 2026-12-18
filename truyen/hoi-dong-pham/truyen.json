@@ -41,7 +41,18 @@
   "Riina": "#b04fc4"
  },
  "css": "body{--acc:light-dark(#7a2e44,#d8bf94);--me:light-dark(#5a2a3a,#6b3446)}",
- "an": [],
+ "an": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
  "anhBia": "bia/b1.webp",
  "nhan": [
   "Drama tài phiệt",

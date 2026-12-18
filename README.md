@@ -42,3 +42,7 @@ Chương được viết ở repo `frioscrt/artos07` (`story/ten-nguoi-khac/`, `
 - Mục lục: ô số từng chương, chương đã đọc mờ đi, chương đang đọc có nhãn.
 - Trang truyện: mục lục theo phần, nhớ chỗ đang đọc, chỉnh cỡ chữ, nền sáng/tối; đoạn `> **Tên:** lời` thành bong bóng nhóm chat (Clevia bên phải); chạm tranh để xem to.
 - Mọi thứ nhớ trong trình duyệt của từng máy.
+
+## Hội Đồng Phạm đang ẩn (18/12/2026)
+
+Clair chuyển hẳn HĐP sang comic (làm sau After Curfew comic). Bản chữ ch01–10 ẩn: `an` = 1–10 trong `truyen/hoi-dong-pham/truyen.json` và bỏ `hoi-dong-pham` khỏi `truyen/thu-tu.json` (trang chủ không còn thẻ HĐP). File nguồn và tranh vẫn giữ trong `truyen/hoi-dong-pham/`. Khi đăng comic thì thêm lại vào `thu-tu.json`.
