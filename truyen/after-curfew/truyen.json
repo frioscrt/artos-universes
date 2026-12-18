@@ -38,7 +38,7 @@
   "Noid": "#2fa3a0",
   "Kaiden": "#a0763b"
  },
- "css": "",
+ "css": "body{--acc:light-dark(#3d5068,#f2b8a2);--me:light-dark(#3d5068,#45576e)}",
  "an": [],
  "anhBia": "bia/b2.webp",
  "nhan": [
@@ -46,5 +46,10 @@
   "Hài",
   "Slow-burn"
  ],
- "viTriBia": "center 55%"
+ "viTriBia": "center 55%",
+ "mau3": {
+  "nen": "#2c3a4b",
+  "chu": "#eef1f6",
+  "nhan": "#f2b8a2"
+ }
 }

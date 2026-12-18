@@ -123,6 +123,7 @@ fs.rmSync(RA, { recursive: true, force: true });
 fs.mkdirSync(RA, { recursive: true });
 fs.writeFileSync(path.join(RA, '.nojekyll'), '');
 chep(path.join(GOC, 'khuon/favicon.svg'), path.join(RA, 'favicon.svg'));
+chep(path.join(GOC, 'khuon/artos07.webp'), path.join(RA, 'artos07.webp')); // tranh khối Project Artos 07 ở trang chủ
 
 const tatCa = [];
 const dsTruyen = JSON.parse(fs.readFileSync(path.join(GOC, 'truyen/thu-tu.json'), 'utf8'));
@@ -152,6 +153,7 @@ for (const slug of dsTruyen) {
     return { id, so, ten, chu, tranh: tranh.length, html, nho, ngay: ngayThem(path.join(tm, f)) };
   }).filter(Boolean);
 
+  const m3 = { nen: '#2c2a28', chu: '#f3eee6', nhan: '#d8bf94', ...(cfg.mau3 || {}) };
   const anhBia = cfg.anhBia ? anhNho(tm, slug, cfg.anhBia, 'bia.webp', 1000) : null;
   const anhDung = cfg.anhDung ? anhNho(tm, slug, cfg.anhDung, 'bia-dung.webp', 500) : null;
   const moiNhat = chuong.map((c) => c.ngay || '').sort().pop() || '';
@@ -165,9 +167,10 @@ for (const slug of dsTruyen) {
     .split('__TEN__').join(esc(cfg.ten))
     .replace('__PHU_DE__', esc(cfg.phuDe || ''))
     .replace('__MO_TA__', esc(cfg.moTa || ''))
-    .replace('__BIA__', anhBia ? '' : bia)
-    .replace('__ANH_BIA__', anhBia ? `style="background-image:url('${anhBia}');background-position:${cfg.viTriBia || 'center'}"` : '')
-    .replace('__CO_ANH__', anhBia ? ' co-anh' : '')
+    .replace('__BIA__', anhBia ? '' : `<div class="bia-svg">${bia}</div>`)
+    .replace('__ANH_BIA__', anhBia ? `style="background-image:url('${anhBia}');background-position:${cfg.viTriBia || 'center'}"` : 'style="aspect-ratio:auto;background:none"')
+    .replace('__NEN__', m3.nen)
+    .replace('__MAU3__', `--snen:${m3.nen};--schu:${m3.chu};--snhan:${m3.nhan}`)
     .replace('__CSS__', cfg.css || '')
     .replace('/*__DU_LIEU__*/null', () => duLieu);
   fs.mkdirSync(path.join(RA, slug), { recursive: true });
@@ -176,7 +179,7 @@ for (const slug of dsTruyen) {
     soChuong: chuong.length, tong: (cfg.phan || []).reduce((a, p) => Math.max(a, p.den), 0),
     khoa: 'au-' + slug + '-v1', chuong: chuong.map((c) => ({ id: c.id, so: c.so, ten: c.ten, nho: c.nho && slug + '/' + c.nho })),
     dung: homNay, moiNhat, ngayDau, anhBia: anhBia && slug + '/' + anhBia, anhDung: anhDung && slug + '/' + anhDung,
-    viTriBia: cfg.viTriBia || 'center', nhan: cfg.nhan || [] });
+    viTriBia: cfg.viTriBia || 'center', nhan: cfg.nhan || [], mau3: m3 });
 }
 
 const chu = khuonChu.replace('/*__DU_LIEU__*/null', () => JSON.stringify(tatCa).replace(/</g, '\\u003c'));

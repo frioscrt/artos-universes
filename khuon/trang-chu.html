@@ -4,140 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Artos Universes</title>
-<meta name="description" content="Trang đọc các truyện vũ trụ khác của Artos: After Curfew, Hội Đồng Phạm.">
-<meta name="theme-color" content="#f6f0f7">
+<meta name="description" content="Trang đọc các truyện thuộc vũ trụ Artos: Project Artos 07, Hội Đồng Phạm, After Curfew.">
+<meta name="theme-color" content="#ece8e1">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#2b2233;--soft:#85758e;--hot:#ff5f8f;--vio:#a87cf0;--plum:#a0577a}
+:root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#f6f0f7;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif;min-height:100vh;
-  background-image:radial-gradient(circle at 10% 0,#fbd9e7 0,transparent 38%),radial-gradient(circle at 100% 12%,#ddd6fb 0,transparent 42%);background-repeat:no-repeat}
+body{margin:0;background:#ece8e1;color:#1d1b19;font:14.5px/1.45 "Be Vietnam Pro",system-ui,sans-serif;min-height:100vh}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:12px}
-.wrap{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 26px) 0 calc(env(safe-area-inset-bottom) + 36px)}
-header{padding:0 18px 16px}
-header small{display:block;font-size:11px;letter-spacing:.28em;color:var(--plum);font-weight:600}
-header h1{font:700 clamp(30px,8.5vw,44px)/1.05 Fraunces,Georgia,serif;margin:6px 0 2px;color:#3a2340}
-header p{margin:0;color:var(--soft);font-size:14px}
+a:focus-visible{outline:2px solid #1d1b19;outline-offset:3px;border-radius:26px}
+.wrap{max-width:1040px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 24px) 14px calc(env(safe-area-inset-bottom) + 34px)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px 16px}
+.hd h1{font:900 clamp(30px,8vw,44px)/.95 "Be Vietnam Pro",sans-serif;margin:0;letter-spacing:-.04em;text-transform:uppercase}
+.hd span{font-size:11px;font-weight:700;background:#1d1b19;color:#ece8e1;padding:4px 9px;border-radius:99px;white-space:nowrap}
 
-/* Băng rôn */
-.ban{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 6px;scrollbar-width:none;scroll-padding:0 18px}
-.ban::-webkit-scrollbar{display:none}
-.ban a{flex:0 0 100%;scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/11;max-height:420px;
-  background:#d9cbe3 center/cover;box-shadow:0 14px 30px -16px rgb(110 50 100/.55)}
-.ban a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgb(34 16 40/.88))}
-.ban .tx{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff}
-.ban em{font-style:normal;display:inline-block;background:var(--hot);font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:99px}
-.ban em.cu{background:rgb(255 255 255/.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.ban h2{margin:7px 0 0;font:700 clamp(26px,7.5vw,36px)/1.05 Fraunces,Georgia,serif}
-.ban p{margin:3px 0 0;font-size:14px;opacity:.9}
-.dots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}
-.dots i{width:6px;height:6px;border-radius:9px;background:#dccfe2;transition:width .25s,background .25s}
-.dots i.on{width:18px;background:var(--hot)}
+/* Truyện gốc: Project Artos 07 */
+.a07{display:block;position:relative;border-radius:26px;overflow:hidden;margin-bottom:24px;background:#131a1c;color:#d5d0c3;box-shadow:0 0 0 1px #2f3b3e;transition:transform .2s}
+.a07:hover{transform:translateY(-2px)}
+.a07 img{display:block;width:100%;aspect-ratio:16/10;max-height:460px;object-fit:cover;filter:saturate(.85)}
+.a07 .ring{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid #8fd3e0aa;
+  box-shadow:0 0 0 7px #8fd3e014,0 0 22px #8fd3e055;display:grid;place-items:center}
+.a07 .ring i{width:7px;height:7px;background:#e0526b;transform:rotate(45deg)}
+.a07 .tx{padding:0 18px 18px;margin-top:-56px;position:relative;background:linear-gradient(transparent,#131a1c 56px)}
+.a07 small{font-size:10.5px;letter-spacing:.24em;color:#e0526b;font-weight:700}
+.a07 h2{font:400 clamp(30px,8vw,40px)/1.05 Literata,Georgia,serif;margin:6px 0 2px;color:#ece7da}
+.a07 em{font:italic 14px Literata,Georgia,serif;color:#87918d}
+.a07 p{font:15px/1.6 Literata,Georgia,serif;color:#b9b5aa;margin:10px 0 14px;max-width:40em}
+.a07 .go{display:flex;justify-content:space-between;border:1px solid #8fd3e066;color:#8fd3e0;border-radius:16px;padding:11px 14px;font-weight:600}
 
-h3{font:700 18px/1.2 Fraunces,Georgia,serif;margin:26px 18px 12px;display:flex;align-items:baseline;justify-content:space-between;color:#3a2340}
-h3 small{font:500 13px "Be Vietnam Pro",sans-serif;color:var(--soft)}
-
-/* Đọc tiếp */
-.tiep{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none}
-.tiep::-webkit-scrollbar{display:none}
-.tiep a{flex:0 0 min(62%,240px)}
-.tiep .im{aspect-ratio:3/2;border-radius:16px;background:#e5d9ea center/cover;position:relative;overflow:hidden;box-shadow:0 8px 18px -12px rgb(110 50 100/.6)}
-.tiep .im::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:rgb(255 255 255/.55)}
-.tiep .im i{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--hot),var(--vio))}
-.tiep b{display:block;margin-top:7px;font-size:14px;font-weight:600}
-.tiep span{font-size:12px;color:var(--soft)}
-
-/* Danh sách truyện */
-.luoi{display:grid;gap:14px;padding:0 18px}
-@media (min-width:700px){.luoi{grid-template-columns:1fr 1fr}}
-.luoi a{display:grid;grid-template-columns:38% minmax(0,1fr);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 24px -14px rgb(110 50 100/.5);transition:transform .2s;min-height:170px}
-.luoi a:hover{transform:translateY(-2px)}
-.luoi .im{background:#e5d9ea center/cover;position:relative}
-.luoi .im em{position:absolute;top:8px;left:8px;font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:var(--hot);padding:2px 8px;border-radius:99px}
-.luoi .im em.xong{background:var(--vio)}
-.luoi .nd{padding:12px 14px 12px;display:flex;flex-direction:column}
-.luoi b{display:block;font:700 18px/1.15 Fraunces,Georgia,serif;color:#3a2340}
-.luoi .pd{display:block;font-size:12.5px;color:var(--soft);margin-top:3px;line-height:1.35}
-.chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
-.chips span{font-size:11px;background:#f6eef4;color:#8a4a6a;border-radius:99px;padding:2px 8px}
-.tien{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;font-size:11.5px;color:var(--soft)}
-.tien .bar{flex:1;height:5px;background:#f1e6ef;border-radius:9px;overflow:hidden}
-.tien .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff7aa2,var(--vio))}
-.foot{color:#a596ad;font-size:12.5px;text-align:center;margin-top:32px}
-@media (min-width:700px){.ban a{flex-basis:86%}}
-@media (prefers-reduced-motion:reduce){.dots i,.luoi a{transition:none}}
+.lb{font-size:11px;font-weight:800;letter-spacing:.18em;opacity:.55;margin:0 4px 10px}
+.ds{display:grid;gap:14px}
+@media (min-width:760px){.ds{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}}
+.card{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;color:var(--fg);background:var(--bg);transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card .im{aspect-ratio:16/10.5;background:center/cover no-repeat}
+.card .tx{padding:14px 16px 16px;position:relative;display:flex;flex-direction:column;flex:1}
+.card h2{font:900 26px/1.05 "Be Vietnam Pro",sans-serif;margin:0;letter-spacing:-.03em;padding-right:4px}
+.card p{margin:6px 0 12px;opacity:.85}
+.st{position:absolute;right:14px;top:-20px;background:var(--ac);color:var(--bg);font-weight:900;font-size:12px;padding:7px 12px;border-radius:14px;
+  transform:rotate(4deg);box-shadow:0 4px 0 rgb(0 0 0/.2);white-space:nowrap}
+.tags{margin-bottom:auto}
+.tags span{display:inline-block;border:1.5px solid currentColor;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:700;margin:0 4px 4px 0;opacity:.85}
+.go2{display:flex;justify-content:space-between;gap:10px;margin-top:10px;background:var(--ac);color:var(--bg);border-radius:16px;padding:11px 14px;font-weight:800}
+.go2 span:last-child{white-space:nowrap}
+.foot{color:#8a8278;font-size:12.5px;text-align:center;margin-top:30px}
+@media (prefers-reduced-motion:reduce){.card,.a07{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <small>✦ ARTOS UNIVERSES ✦</small>
-    <h1>Kệ truyện</h1>
-    <p>Những vũ trụ khác, cùng những gương mặt quen</p>
-  </header>
-  <div class="ban" id="ban"></div>
-  <div class="dots" id="dots"></div>
-  <section id="tiepWrap" hidden><h3>Đọc tiếp</h3><div class="tiep" id="tiep"></div></section>
-  <h3>Tất cả truyện <small id="dem"></small></h3>
-  <div class="luoi" id="luoi"></div>
+  <div class="hd"><h1>Artos<br>Universes</h1><span id="dem"></span></div>
+  <a class="a07" href="https://frioscrt.github.io/project-artos-07/">
+    <img src="artos07.webp" alt="">
+    <span class="ring"><i></i></span>
+    <div class="tx"><small>TRUYỆN GỐC · ĐANG CẬP NHẬT</small><h2>Project Artos 07</h2><em>Psychological urban dark fantasy</em>
+      <p>Vũ trụ gốc của tất cả: thế giới, luật chơi và những nhân vật này lần đầu xuất hiện ở đây.</p>
+      <div class="go"><span>Vào thế giới Artos</span><span>↗</span></div></div>
+  </a>
+  <div class="lb">NHỮNG VŨ TRỤ KHÁC</div>
+  <div class="ds" id="ds"></div>
   <p class="foot" id="foot"></p>
 </div>
 <script>
 {
 const D = /*__DU_LIEU__*/null;
 const $ = (s) => document.getElementById(s);
-const ngay = (d) => d ? d.split('-').reverse().join('/') : '';
 const homNay = new Date();
 const moi = (d) => d && (homNay - new Date(d + 'T12:00:00')) / 864e5 <= 7;
-const anh = (t, f) => f ? `background-image:url('${f}')` : '';
-const S = {};
-for (const t of D) { try { S[t.slug] = JSON.parse(localStorage.getItem(t.khoa)) || {}; } catch (e) { S[t.slug] = {}; } }
-const daDoc = (t) => { const p = S[t.slug].pos || {}; return t.chuong.filter((c) => p[c.id] >= .98).length; };
-
-// Băng rôn: truyện có chương mới nhất lên đầu
-const theoMoi = [...D].sort((a, b) => (b.moiNhat || '').localeCompare(a.moiNhat || ''));
-$('ban').innerHTML = theoMoi.map((t) => {
-  const c = t.chuong[t.chuong.length - 1];
+$('dem').textContent = (D.length + 1) + ' TRUYỆN';
+$('ds').innerHTML = D.map((t) => {
+  let S = {};
+  try { S = JSON.parse(localStorage.getItem(t.khoa)) || {}; } catch (e) {}
+  const last = S.last && t.chuong.find((c) => c.id === S.last);
+  const cuoi = t.chuong[t.chuong.length - 1];
   const xong = t.tong && t.soChuong >= t.tong;
-  const nhan = moi(t.moiNhat) ? (t.moiNhat === t.ngayDau ? '<em>TRUYỆN MỚI</em>' : '<em>CHƯƠNG MỚI</em>') : xong ? '<em class="cu">ĐỦ ' + t.soChuong + ' CHƯƠNG</em>' : '<em class="cu">ĐANG RA</em>';
-  return `<a href="${t.slug}/" style="${anh(t, t.anhBia)};background-position:${t.viTriBia || 'center'}"><div class="tx">${nhan}<h2>${t.ten}</h2><p>Chương ${c.so} · ${c.ten}</p></div></a>`;
+  const nhan = moi(t.moiNhat) && t.moiNhat !== t.ngayDau ? `MỚI · CH.${cuoi.so}` : moi(t.moiNhat) ? 'TRUYỆN MỚI' : xong ? 'TRỌN BỘ' : '';
+  const nut = last ? `Đọc tiếp ch.${last.so}` : 'Bắt đầu đọc';
+  const dich = last ? `${t.slug}/#${last.id}` : `${t.slug}/`;
+  const so = t.tong && t.tong > t.soChuong ? `${t.soChuong}/${t.tong} chương` : `${t.soChuong} chương`;
+  const m = t.mau3 || {};
+  return `<a class="card" href="${dich}" style="--bg:${m.nen || '#2c2a28'};--fg:${m.chu || '#f3eee6'};--ac:${m.nhan || '#d8bf94'}">
+    <div class="im" style="${t.anhBia ? `background-image:url('${t.anhBia}');` : ''}background-position:${t.viTriBia || 'center'}"></div>
+    <div class="tx">${nhan ? `<span class="st">${nhan}</span>` : ''}<h2>${t.ten}</h2><p>${t.moTa}</p>
+      <div class="tags">${(t.nhan || []).map((n) => `<span>${n}</span>`).join('')}</div>
+      <div class="go2"><span>${nut}</span><span>${so} →</span></div></div></a>`;
 }).join('');
-$('dots').innerHTML = theoMoi.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
-const ban = $('ban');
-ban.addEventListener('scroll', () => {
-  const i = Math.round(ban.scrollLeft / (ban.firstElementChild.offsetWidth + 12));
-  [...$('dots').children].forEach((d, k) => d.classList.toggle('on', k === i));
-}, { passive: true });
-
-// Đọc tiếp
-const tiep = D.filter((t) => S[t.slug].last && t.chuong.some((c) => c.id === S[t.slug].last));
-if (tiep.length) {
-  $('tiepWrap').hidden = false;
-  $('tiep').innerHTML = tiep.map((t) => {
-    const c = t.chuong.find((x) => x.id === S[t.slug].last);
-    const p = Math.round(((S[t.slug].pos || {})[c.id] || 0) * 100);
-    return `<a href="${t.slug}/#${c.id}"><div class="im" style="${anh(t, c.nho || t.anhBia)}"><i style="width:${p}%"></i></div><b>${t.ten}</b><span>Chương ${c.so} · ${p >= 98 ? 'đã đọc hết' : p + '%'}</span></a>`;
-  }).join('');
-}
-
-// Tất cả truyện
-$('dem').textContent = D.length + ' truyện';
-$('luoi').innerHTML = D.map((t) => {
-  const xong = t.tong && t.soChuong >= t.tong;
-  const nhan = moi(t.moiNhat) ? '<em>MỚI</em>' : xong ? '<em class="xong">TRỌN BỘ</em>' : '';
-  const dd = daDoc(t);
-  return `<a href="${t.slug}/"><div class="im" style="${anh(t, t.anhDung || t.anhBia)};background-position:${t.viTriBia || 'center'}">${nhan}</div>
-    <div class="nd"><b>${t.ten}</b><span class="pd">${t.phuDe}</span>
-    ${t.nhan.length ? `<div class="chips">${t.nhan.map((n) => `<span>${n}</span>`).join('')}</div>` : ''}
-    <div class="tien"><div class="bar"><i style="width:${Math.round(dd / t.soChuong * 100)}%"></i></div>${dd ? 'Đã đọc ' + dd + '/' + t.soChuong : t.soChuong + (t.tong && t.tong > t.soChuong ? '/' + t.tong : '') + ' chương'}</div></div></a>`;
-}).join('');
-
 const capNhat = D.map((t) => t.moiNhat || '').sort().pop();
-$('foot').textContent = capNhat ? 'Cập nhật ' + ngay(capNhat) : '';
+$('foot').textContent = capNhat ? 'Cập nhật ' + capNhat.split('-').reverse().join('/') : '';
 }
 </script>
 </body>

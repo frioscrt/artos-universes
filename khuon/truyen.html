@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>__TEN__</title>
 <meta name="description" content="__MO_TA__">
+<meta name="theme-color" content="__NEN__">
 <link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 body[data-t=light]{color-scheme:light}body[data-t=dark]{color-scheme:dark}
 body{
-  --bg:light-dark(#f6f0f7,#17121c);--ink:light-dark(#2b2233,#efe7f3);--soft:light-dark(#85758e,#ab9db6);
-  --line:light-dark(#eadfec,#30263a);--card:light-dark(#ffffff,#221b2a);--acc:light-dark(#d0436f,#ff7aa2);
-  --vio:light-dark(#a87cf0,#b08cff);--plum:light-dark(#a0577a,#e39ac0);--tit:light-dark(#3a2340,#f6eefa);
-  --win:#ffd98a;--sky:light-dark(#2a2140,#0d0a14);--bub:light-dark(#f1e8f3,#2c2337);--me:light-dark(#e2557f,#d2486e);
+  --bg:light-dark(#f4f1ec,#151413);--ink:light-dark(#1f1c1a,#ece7df);--soft:light-dark(#7a726a,#a39b91);
+  --line:light-dark(#e3ddd3,#2d2a27);--card:light-dark(#ffffff,#1f1d1b);--acc:light-dark(#3d5068,#e2c08f);
+  --vio:var(--acc);--plum:var(--acc);--tit:var(--ink);
+  --win:#ffd98a;--sky:light-dark(#2a2140,#0d0a14);--bub:light-dark(#ebe6de,#2a2724);--me:light-dark(#3d5068,#45576e);
   --shadow:light-dark(rgb(120 60 110/.28),rgb(0 0 0/.5));
   --fs:18px;
 }
@@ -30,38 +31,34 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset
 a{color:inherit}
 [hidden]{display:none!important}
 
-/* Bìa + mục lục */
-#home{min-height:100vh}
-.cover{background:var(--sky);color:#f3eefa;position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top) + 28px) 20px 0}
-.cover h1{font:700 clamp(38px,10.5vw,58px)/1.02 Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
-.cover p{margin:6px 0 0;font:italic 500 16px/1.35 Fraunces,Georgia,serif;color:#d8cce6}
-.cover svg{display:block;width:100%;max-width:520px;height:auto;margin:18px auto 0}
-.cover.co-anh{background:var(--bg) center/cover no-repeat;color:var(--tit);min-height:min(92vw,440px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:30px}
-.cover.co-anh::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(40 20 45/.25),transparent 30%,color-mix(in srgb,var(--bg) 75%,transparent) 68%,var(--bg) 100%)}
-.cover.co-anh>*{position:relative}
-.cover.co-anh p{color:var(--plum)}
-.cover.co-anh .hub{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:14px;background:rgb(255 255 255/.88);color:#3a2340;border-radius:99px;padding:6px 13px;margin:0}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px}
-.resume{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin:-14px 0 8px;position:relative;
-  background:linear-gradient(90deg,var(--acc),var(--vio));color:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 12px 26px -12px var(--acc);min-height:60px}
-.cover:not(.co-anh)+.wrap .resume{margin-top:-26px}
-.resume b{display:block;font-size:17px;font-weight:600}.resume small{opacity:.9;font-size:12.5px}
-.resume .arr{margin-inline-start:auto;font-size:22px}
-.part{font:600 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);margin:28px 4px 12px}
-.toc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+/* Bìa + mục lục: mỗi truyện một khối màu (mau3 trong truyen.json) */
+#home{min-height:100vh;background:var(--snen);color:var(--schu)}
+body:has(#home:not([hidden])){background:var(--snen)}
+.cover{position:relative;padding:calc(env(safe-area-inset-top) + 14px) 14px 0;max-width:760px;margin:0 auto}
+.cover .anh{aspect-ratio:3/2;max-height:480px;border-radius:24px;background:color-mix(in srgb,var(--schu) 10%,var(--snen)) center/cover no-repeat}
+.cover .hub{position:absolute;top:calc(env(safe-area-inset-top) + 24px);left:24px;background:var(--schu);color:var(--snen);font-weight:800;font-size:12.5px;
+  text-decoration:none;border-radius:99px;padding:6px 13px;box-shadow:0 2px 12px rgb(0 0 0/.3)}
+.cover .bia-svg{border-radius:24px;overflow:hidden;background:var(--sky);padding:40px 14px 0}
+.cover .bia-svg svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.cover h1{font:900 clamp(32px,9vw,46px)/1.02 "Be Vietnam Pro",sans-serif;letter-spacing:-.035em;margin:18px 4px 0}
+.cover p{margin:6px 4px 0;font-size:14.5px;opacity:.8}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
+.resume{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin:16px 0 8px;
+  background:var(--snhan);color:var(--snen);border-radius:18px;padding:14px 16px;min-height:60px;font-weight:800}
+.resume b{display:block;font-size:16.5px;font-weight:800}.resume small{display:block;font-size:11.5px;font-weight:700;opacity:.75;letter-spacing:.04em;text-transform:uppercase}
+.resume .arr{margin-inline-start:auto;font-size:20px}
+.part{font:800 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--snhan);margin:26px 4px 10px}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .toc button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:start;
-  background:var(--card);border-radius:18px;padding:8px 12px 8px 8px;min-height:68px;box-shadow:0 5px 16px -10px var(--shadow);transition:transform .15s}
+  background:color-mix(in srgb,var(--schu) 7%,var(--snen));border-radius:18px;padding:10px 12px;min-height:62px;transition:transform .15s}
 .toc button:active{transform:scale(.985)}
-.toc .im{width:88px;height:58px;border-radius:12px;background:var(--line) center/cover}
-.toc .n{width:48px;height:48px;margin-left:4px;border-radius:14px;display:grid;place-items:center;font:700 20px/1 Fraunces,serif;color:var(--acc);
-  background:color-mix(in srgb,var(--acc) 10%,var(--card))}
-.toc .t{font-weight:600;font-size:15.5px;line-height:1.3}
-.toc .t i{font-style:normal;color:var(--acc)}
-.toc .m{font-size:12.5px;color:var(--soft)}
-.toc .st{font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
-.toc .st.moi{color:#fff;background:var(--acc)}
-.toc .xong{opacity:.6}
-.foot{color:var(--soft);font-size:13px;text-align:center;padding:28px 0 calc(env(safe-area-inset-bottom) + 28px)}
+.toc .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:900 17px/1 "Be Vietnam Pro",sans-serif;background:var(--schu);color:var(--snen)}
+.toc .t{font-weight:700;font-size:15.5px;line-height:1.3}
+.toc .m{font-size:12.5px;opacity:.7}
+.toc .st{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap;background:var(--snhan);color:var(--snen)}
+.toc .dang .n{background:var(--snhan)}
+.toc .xong{opacity:.5}
+.foot{opacity:.6;font-size:13px;text-align:center;padding:28px 0 calc(env(safe-area-inset-bottom) + 28px)}
 
 /* Thanh trên khi đọc */
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);
@@ -85,7 +82,7 @@ a{color:inherit}
 /* Chương */
 article{max-width:34em;margin:0 auto;padding:28px 20px 12px;font:var(--fs)/1.75 Literata,Georgia,serif}
 article .kick{font:600 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);margin:12px 0 10px}
-article h2{font:700 clamp(28px,7.5vw,40px)/1.12 Fraunces,Georgia,serif;margin:0 0 28px;color:var(--tit)}
+article h2{font:900 clamp(28px,7.5vw,38px)/1.1 "Be Vietnam Pro",sans-serif;letter-spacing:-.03em;margin:0 0 28px;color:var(--tit)}
 article p{margin:0 0 1em;hyphens:manual}
 article hr{border:0;height:auto;margin:2em 0;text-align:center;color:var(--soft)}
 article hr::after{content:"·  ·  ·";letter-spacing:.3em}
@@ -111,7 +108,6 @@ body[data-c="3"] .chat,body[data-c="4"] .chat{font-size:17px}
 .next .go{background:linear-gradient(90deg,var(--acc),var(--vio));color:#fff;border:0}
 .next small{display:block;font-size:12px;opacity:.8}.next b{font-weight:500;font-size:16px}
 @media (prefers-reduced-motion:reduce){.bar{transition:none}}
-.cover .hub{display:inline-block;color:#c9bfd8;font-size:13px;text-decoration:none;margin:0 0 14px;padding:6px 0}
 /* Tranh trong chương */
 .tranh{margin:1.6em -12px;padding:0}
 .tranh img{display:block;width:100%;height:auto;border-radius:14px;background:var(--line);cursor:zoom-in}
@@ -121,13 +117,13 @@ body[data-c="3"] .chat,body[data-c="4"] .chat{font-size:17px}
 __CSS__
 </style>
 </head>
-<body>
+<body style="__MAU3__">
 <main id="home">
-  <header class="cover__CO_ANH__" __ANH_BIA__>
-    <a class="hub" href="../">← Artos Universes</a>
+  <header class="cover">
+    <div class="anh" __ANH_BIA__>__BIA__</div>
+    <a class="hub" href="../">← Artos</a>
     <h1>__TEN__</h1>
     <p>__PHU_DE__</p>
-    __BIA__
   </header>
   <div class="wrap">
     <button class="resume" id="resume" hidden></button>
@@ -208,8 +204,7 @@ function home() {
       const st = c.id === S.last && !xong ? '<span class="st">Đang đọc</span>'
         : v != null && !xong ? `<span class="st">${Math.round(v * 100)}%</span>`
         : v == null && moi(c.ngay) && c.ngay === D.moiNhat && D.moiNhat !== D.ngayDau ? '<span class="st moi">Mới</span>' : '';
-      const dau = c.nho ? `<span class="im" style="background-image:url('${c.nho}')"></span>` : `<span class="n">${c.so}</span>`;
-      return `<li><button data-id="${c.id}"${xong ? ' class="xong"' : ''}>${dau}<span><span class="t">${c.nho ? `<i>${c.so}</i> · ` : ''}${c.ten}</span><br><span class="m">${c.chu > 50 ? phut(c.chu) + ' phút' : c.tranh + ' trang'}${xong ? ' · đã đọc' : ''}</span></span>${st}</button></li>`;
+      return `<li><button data-id="${c.id}" class="${xong ? 'xong' : c.id === S.last ? 'dang' : ''}"><span class="n">${c.so}</span><span><span class="t">${c.ten}</span><br><span class="m">${c.chu > 50 ? phut(c.chu) + ' phút' : c.tranh + ' trang'}${xong ? ' · đã đọc' : ''}</span></span>${st}</button></li>`;
     }).join('') + '</ol>';
   }
   $('#toc').innerHTML = h;

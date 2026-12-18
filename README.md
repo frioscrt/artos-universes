@@ -12,7 +12,8 @@ Chương được viết ở repo `frioscrt/artos07` (`story/ten-nguoi-khac/`, `
 | --- | --- |
 | `truyen/thu-tu.json` | Thứ tự truyện trên trang chủ. |
 | `truyen/<truyện>/truyen.json` | Tên, phụ đề, mô tả, các phần, màu tên trong nhóm chat, `an` (số chương tạm ẩn), `nguon` (thư mục chương trong artos07). |
-| `truyen/<truyện>/truyen.json` (thêm) | `anhBia`: tranh làm bìa/băng rôn (vd `"ch01/1.8.webp"`, tính từ `anh/`); `anhDung`: tranh riêng cho thẻ ở trang chủ (không có thì dùng `anhBia`); `viTriBia`: phần tranh giữ lại khi cắt (vd `"center 30%"`); `nhan`: nhãn thể loại. |
+| `truyen/<truyện>/truyen.json` (thêm) | `anhBia`: tranh làm bìa/băng rôn (vd `"ch01/1.8.webp"`, tính từ `anh/`); `anhDung`: tranh riêng cho thẻ ở trang chủ (không có thì dùng `anhBia`); `viTriBia`: phần tranh giữ lại khi cắt (vd `"center 30%"`); `nhan`: nhãn thể loại; `mau3`: màu khối của truyện (`nen` nền, `chu` chữ, `nhan` nút/nhãn). |
+| `khuon/artos07.webp` | Tranh khối Project Artos 07 (truyện gốc) ở đầu trang chủ, bấm vào mở trang lore. |
 | `truyen/<truyện>/nho/` | Ảnh nhỏ (bìa, ảnh mục lục từng chương) do `dung.js` tự làm bằng `lam-nho.py` (cần Python + Pillow); commit cùng. |
 | `truyen/<truyện>/bia.svg` | Tranh bìa dự phòng khi chưa có `anhBia`. |
 | `truyen/<truyện>/chNN.md` | Chương (bản chép từ artos07). |
@@ -35,9 +36,9 @@ Chương được viết ở repo `frioscrt/artos07` (`story/ten-nguoi-khac/`, `
 
 ## Trang đọc
 
-- Giao diện pastel sáng (Clair chốt 18/12/2026: màu chữ hướng A + bố cục kiểu app webtoon hướng C).
-- Trang chủ: băng rôn vuốt ngang (truyện có chương mới lên đầu), hàng "Đọc tiếp" kèm thanh tiến độ (chỉ hiện khi đã đọc), danh sách truyện có nhãn và tiến độ đã đọc.
-- Nhãn "Mới": chương đăng ở lô mới nhất trong 7 ngày (đăng cả lô lần đầu thì không gắn từng chương); ngày lấy từ lần commit đầu của file chương.
-- Mục lục có ảnh nhỏ từng chương (tranh đầu tiên của chương), chương đã đọc mờ đi, chương đang đọc có nhãn.
+- Giao diện kiểu F, bảng màu "Trầm, sang" (Clair chốt 18/12/2026): nền giấy xám ấm, mỗi truyện một khối màu riêng (HĐP mận chín + vàng sâm panh, AC xanh đá + cam đào, Comic vàng bơ). Trang truyện mang luôn màu đó.
+- Trang chủ: khối Project Artos 07 (truyện gốc, nền tối) trên cùng, dẫn sang https://frioscrt.github.io/project-artos-07/; dưới là "Những vũ trụ khác", mỗi truyện một thẻ có bìa, nhãn, nút Đọc tiếp.
+- Nhãn "Mới": chương đăng ở lô mới nhất trong 7–10 ngày (đăng cả lô lần đầu thì không gắn từng chương); ngày lấy từ lần commit đầu của file chương.
+- Mục lục: ô số từng chương, chương đã đọc mờ đi, chương đang đọc có nhãn.
 - Trang truyện: mục lục theo phần, nhớ chỗ đang đọc, chỉnh cỡ chữ, nền sáng/tối; đoạn `> **Tên:** lời` thành bong bóng nhóm chat (Clevia bên phải); chạm tranh để xem to.
 - Mọi thứ nhớ trong trình duyệt của từng máy.

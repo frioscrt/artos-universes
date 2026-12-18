@@ -40,7 +40,7 @@
   "Sylvie": "#d98a1c",
   "Riina": "#b04fc4"
  },
- "css": "body{--acc:light-dark(#b8325a,#ff7a98);--me:light-dark(#c23a62,#b8405e)}",
+ "css": "body{--acc:light-dark(#7a2e44,#d8bf94);--me:light-dark(#5a2a3a,#6b3446)}",
  "an": [],
  "anhBia": "bia/b1.webp",
  "nhan": [
@@ -48,5 +48,10 @@
   "Thế thân",
   "Hôn ước"
  ],
- "viTriBia": "center 40%"
+ "viTriBia": "center 40%",
+ "mau3": {
+  "nen": "#3a1f2b",
+  "chu": "#f1e4d6",
+  "nhan": "#d8bf94"
+ }
 }

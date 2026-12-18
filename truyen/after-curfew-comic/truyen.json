@@ -45,5 +45,10 @@
   "Comic",
   "Chibi",
   "Hài"
- ]
+ ],
+ "mau3": {
+  "nen": "#f1dfae",
+  "chu": "#2a2418",
+  "nhan": "#2a2418"
+ }
 }
