@@ -42,11 +42,11 @@
  },
  "css": "body{--acc:light-dark(#b8325a,#ff7a98);--me:light-dark(#c23a62,#b8405e)}",
  "an": [],
- "anhBia": "ch01/1.8.webp",
- "anhDung": "ch01/1.6.webp",
+ "anhBia": "bia/b1.webp",
  "nhan": [
   "Drama tài phiệt",
   "Thế thân",
   "Hôn ước"
- ]
+ ],
+ "viTriBia": "center 40%"
 }
