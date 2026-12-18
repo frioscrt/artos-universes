@@ -5,6 +5,7 @@
 // anh/chNN/*.webp + vi-tri.json (tranh đứng sau đoạn nào). Xem README.md.
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 
 const GOC = __dirname;
 const RA = path.join(GOC, 'docs');
@@ -89,6 +90,30 @@ function doiChuong(md, toi, tranh, thuMuc) {
   return { tieuDe, html };
 }
 
+// Ngày chương được thêm vào kho (lần commit đầu); chương chưa commit coi như hôm nay.
+function ngayThem(file) {
+  try {
+    const r = execFileSync('git', ['log', '--diff-filter=A', '--format=%cs', '--', file], { cwd: GOC, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+      .trim().split('\n').filter(Boolean);
+    return r.length ? r[r.length - 1] : new Date().toISOString().slice(0, 10);
+  } catch (e) { return ''; }
+}
+
+// Ảnh nhỏ cho mục lục và bìa: làm một lần, giữ ở truyen/<truyện>/nho/ (commit cùng), chép sang docs/.
+// Máy không có Python + Pillow thì dùng luôn ảnh lớn.
+function anhNho(tm, slug, nguon, ten, rong) {
+  const goc = path.join(tm, 'anh', nguon);
+  if (!fs.existsSync(goc)) { bao(`${slug}: thiếu ảnh ${nguon}`); return null; }
+  const nho = path.join(tm, 'nho', ten);
+  if (!fs.existsSync(nho) || fs.statSync(nho).mtimeMs < fs.statSync(goc).mtimeMs) {
+    fs.mkdirSync(path.dirname(nho), { recursive: true });
+    try { execFileSync('python3', [path.join(GOC, 'lam-nho.py'), goc, nho, String(rong)], { stdio: 'ignore' }); } catch (e) { /* dùng ảnh lớn */ }
+  }
+  if (fs.existsSync(nho)) { chep(nho, path.join(RA, slug, 'nho', ten)); return 'nho/' + ten; }
+  chep(goc, path.join(RA, slug, 'anh', nguon));
+  return 'anh/' + nguon;
+}
+
 function chep(tu, den) {
   fs.mkdirSync(path.dirname(den), { recursive: true });
   fs.copyFileSync(tu, den);
@@ -123,25 +148,35 @@ for (const slug of dsTruyen) {
     const ten = tieuDe.replace(/^Chương\s*\d+\s*[:.]\s*/i, '') || `Chương ${so}`;
     const chu = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     console.log(`  ${id}  ${ten}  (${chu} chữ${tranh.length ? ', ' + tranh.length + ' tranh' : ''})`);
-    return { id, so, ten, chu, tranh: tranh.length, html };
+    const nho = tranh.length && fs.existsSync(path.join(tmAnh, tranh[0].anh)) ? anhNho(tm, slug, id + '/' + tranh[0].anh, id + '.webp', 360) : null;
+    return { id, so, ten, chu, tranh: tranh.length, html, nho, ngay: ngayThem(path.join(tm, f)) };
   }).filter(Boolean);
 
+  const anhBia = cfg.anhBia ? anhNho(tm, slug, cfg.anhBia, 'bia.webp', 1000) : null;
+  const anhDung = cfg.anhDung ? anhNho(tm, slug, cfg.anhDung, 'bia-dung.webp', 500) : null;
+  const moiNhat = chuong.map((c) => c.ngay || '').sort().pop() || '';
+  // Đăng cả lô một lần thì không gắn "Mới" cho từng chương; chỉ lô đăng sau mới có.
+  const ngayDau = chuong.map((c) => c.ngay || '').filter(Boolean).sort()[0] || '';
   const phan = (cfg.phan || []).filter((p) => chuong.some((c) => c.so >= p.tu && c.so <= p.den));
   const homNay = new Date().toISOString().slice(0, 10);
-  const duLieu = JSON.stringify({ ten: cfg.ten, khoa: 'au-' + slug + '-v1', mau: cfg.mau || {}, chuong, phan, dung: homNay })
+  const duLieu = JSON.stringify({ ten: cfg.ten, khoa: 'au-' + slug + '-v1', mau: cfg.mau || {}, chuong, phan, dung: homNay, moiNhat, ngayDau, anhBia, viTriBia: cfg.viTriBia || 'center' })
     .replace(/</g, '\\u003c');
   const ra = khuonTruyen
     .split('__TEN__').join(esc(cfg.ten))
     .replace('__PHU_DE__', esc(cfg.phuDe || ''))
     .replace('__MO_TA__', esc(cfg.moTa || ''))
-    .replace('__BIA__', bia)
+    .replace('__BIA__', anhBia ? '' : bia)
+    .replace('__ANH_BIA__', anhBia ? `style="background-image:url('${anhBia}');background-position:${cfg.viTriBia || 'center'}"` : '')
+    .replace('__CO_ANH__', anhBia ? ' co-anh' : '')
     .replace('__CSS__', cfg.css || '')
     .replace('/*__DU_LIEU__*/null', () => duLieu);
   fs.mkdirSync(path.join(RA, slug), { recursive: true });
   fs.writeFileSync(path.join(RA, slug, 'index.html'), ra);
   tatCa.push({ slug, ten: cfg.ten, phuDe: cfg.phuDe || '', moTa: cfg.moTa || '', bia, css: cfg.css || '',
     soChuong: chuong.length, tong: (cfg.phan || []).reduce((a, p) => Math.max(a, p.den), 0),
-    khoa: 'au-' + slug + '-v1', chuong: chuong.map((c) => ({ id: c.id, so: c.so, ten: c.ten })), dung: homNay });
+    khoa: 'au-' + slug + '-v1', chuong: chuong.map((c) => ({ id: c.id, so: c.so, ten: c.ten, nho: c.nho && slug + '/' + c.nho })),
+    dung: homNay, moiNhat, ngayDau, anhBia: anhBia && slug + '/' + anhBia, anhDung: anhDung && slug + '/' + anhDung,
+    viTriBia: cfg.viTriBia || 'center', nhan: cfg.nhan || [] });
 }
 
 const chu = khuonChu.replace('/*__DU_LIEU__*/null', () => JSON.stringify(tatCa).replace(/</g, '\\u003c'));

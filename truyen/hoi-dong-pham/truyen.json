@@ -40,6 +40,13 @@
   "Sylvie": "#d98a1c",
   "Riina": "#b04fc4"
  },
- "css": "body{--acc:light-dark(#9b1f3d,#e0607a);--sky:light-dark(#1b1a2b,#0c0b14);--me:light-dark(#9b1f3d,#a8344f);--bg:light-dark(#f6f3ee,#14121a);--card:light-dark(#fffdf9,#1e1b25);--line:light-dark(#e6dfd3,#2c2834);--bub:light-dark(#efe9df,#2a2632)}",
- "an": []
+ "css": "body{--acc:light-dark(#b8325a,#ff7a98);--me:light-dark(#c23a62,#b8405e)}",
+ "an": [],
+ "anhBia": "ch01/1.8.webp",
+ "anhDung": "ch01/1.6.webp",
+ "nhan": [
+  "Drama tài phiệt",
+  "Thế thân",
+  "Hôn ước"
+ ]
 }

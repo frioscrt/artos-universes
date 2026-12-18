@@ -38,5 +38,12 @@
   "Kaiden": "#a0763b"
  },
  "css": ".tranh{margin:0 -12px 14px}.tranh img{border-radius:8px}",
- "an": []
+ "an": [],
+ "anhBia": "ch01/1.webp",
+ "viTriBia": "center 30%",
+ "nhan": [
+  "Comic",
+  "Chibi",
+  "Hài"
+ ]
 }
