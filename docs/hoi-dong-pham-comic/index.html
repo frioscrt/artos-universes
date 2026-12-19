@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hội Đồng Phạm (Comic)</title>
+<meta name="description" content="Thiên đình cắt ngân sách, bảy vị thần không ai thờ bị đá xuống trần. Họ mở dịch vụ cho thuê diễn viên. Clevia là người bình thường duy nhất.">
+<meta name="theme-color" content="#3a1f2b">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-t=light]{color-scheme:light}body[data-t=dark]{color-scheme:dark}
+body{
+  --bg:light-dark(#f4f1ec,#151413);--ink:light-dark(#1f1c1a,#ece7df);--soft:light-dark(#7a726a,#a39b91);
+  --line:light-dark(#e3ddd3,#2d2a27);--card:light-dark(#ffffff,#1f1d1b);--acc:light-dark(#3d5068,#e2c08f);
+  --vio:var(--acc);--plum:var(--acc);--tit:var(--ink);
+  --win:#ffd98a;--sky:light-dark(#2a2140,#0d0a14);--bub:light-dark(#ebe6de,#2a2724);--me:light-dark(#3d5068,#45576e);
+  --shadow:light-dark(rgb(120 60 110/.28),rgb(0 0 0/.5));
+  --fs:18px;
+}
+body[data-c="1"]{--fs:16px}body[data-c="3"]{--fs:20px}body[data-c="4"]{--fs:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+a{color:inherit}
+[hidden]{display:none!important}
+
+/* Bìa + mục lục: mỗi truyện một khối màu (mau3 trong truyen.json) */
+#home{min-height:100vh;background:var(--snen);color:var(--schu)}
+body:has(#home:not([hidden])){background:var(--snen)}
+.cover{position:relative;padding:calc(env(safe-area-inset-top) + 14px) 14px 0;max-width:760px;margin:0 auto}
+.cover .anh{aspect-ratio:3/2;max-height:480px;border-radius:24px;background:color-mix(in srgb,var(--schu) 10%,var(--snen)) center/cover no-repeat}
+.cover .hub{position:absolute;top:calc(env(safe-area-inset-top) + 24px);left:24px;background:var(--schu);color:var(--snen);font-weight:800;font-size:12.5px;
+  text-decoration:none;border-radius:99px;padding:6px 13px;box-shadow:0 2px 12px rgb(0 0 0/.3)}
+.cover .bia-svg{border-radius:24px;overflow:hidden;background:var(--sky);padding:40px 14px 0}
+.cover .bia-svg svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.cover h1{font:900 clamp(32px,9vw,46px)/1.02 "Be Vietnam Pro",sans-serif;letter-spacing:-.035em;margin:18px 4px 0}
+.cover p{margin:6px 4px 0;font-size:14.5px;opacity:.8}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
+.resume{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin:16px 0 8px;
+  background:var(--snhan);color:var(--snen);border-radius:18px;padding:14px 16px;min-height:60px;font-weight:800}
+.resume b{display:block;font-size:16.5px;font-weight:800}.resume small{display:block;font-size:11.5px;font-weight:700;opacity:.75;letter-spacing:.04em;text-transform:uppercase}
+.resume .arr{margin-inline-start:auto;font-size:20px}
+.part{font:800 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--snhan);margin:26px 4px 10px}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.toc button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:start;
+  background:color-mix(in srgb,var(--schu) 7%,var(--snen));border-radius:18px;padding:10px 12px;min-height:62px;transition:transform .15s}
+.toc button:active{transform:scale(.985)}
+.toc .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:900 17px/1 "Be Vietnam Pro",sans-serif;background:var(--schu);color:var(--snen)}
+.toc .t{font-weight:700;font-size:15.5px;line-height:1.3}
+.toc .m{font-size:12.5px;opacity:.7}
+.toc .st{font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap;background:var(--snhan);color:var(--snen)}
+.toc .dang .n{background:var(--snhan)}
+.toc .xong{opacity:.5}
+.foot{opacity:.6;font-size:13px;text-align:center;padding:28px 0 calc(env(safe-area-inset-bottom) + 28px)}
+
+/* Thanh trên khi đọc */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);transition:transform .25s}
+.bar.away{transform:translateY(-100%)}
+.bar .in{display:flex;align-items:center;gap:4px;max-width:720px;margin:0 auto;padding:0 6px;height:52px}
+.bar .ti{flex:1;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prog{height:3px;background:linear-gradient(90deg,var(--acc),var(--vio));width:0}
+
+/* Bảng chỉnh */
+.panel{position:fixed;inset:auto 0 0 0;z-index:9;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+  padding:18px 18px calc(env(safe-area-inset-bottom) + 18px);box-shadow:0 -10px 30px rgb(0 0 0/.25);max-width:640px;margin:0 auto}
+.panel h3{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--soft)}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-bottom:16px;background:var(--bg);padding:4px;border-radius:12px}
+.seg button{min-height:44px;border-radius:9px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.shade{position:fixed;inset:0;z-index:8;background:rgb(0 0 0/.35)}
+
+/* Chương */
+article{max-width:34em;margin:0 auto;padding:28px 20px 12px;font:var(--fs)/1.75 Literata,Georgia,serif}
+article .kick{font:600 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);margin:12px 0 10px}
+article h2{font:900 clamp(28px,7.5vw,38px)/1.1 "Be Vietnam Pro",sans-serif;letter-spacing:-.03em;margin:0 0 28px;color:var(--tit)}
+article p{margin:0 0 1em;hyphens:manual}
+article hr{border:0;height:auto;margin:2em 0;text-align:center;color:var(--soft)}
+article hr::after{content:"·  ·  ·";letter-spacing:.3em}
+article blockquote{margin:1em 0;padding-inline-start:14px;border-inline-start:3px solid var(--line);color:var(--soft)}
+
+/* Nhóm chat */
+.chat{font:15.5px/1.45 "Be Vietnam Pro",system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:12px 10px;margin:1.4em -6px;display:flex;flex-direction:column;gap:3px}
+body[data-c="3"] .chat,body[data-c="4"] .chat{font-size:17px}
+.msg{display:flex;flex-direction:column;align-items:flex-start;max-width:84%}
+.msg:not(.cont){margin-top:7px}.msg:first-child{margin-top:0}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.who{font-size:12px;font-weight:700;margin:0 10px 2px;color:var(--c,var(--soft))}
+.bub{background:var(--bub);padding:7px 12px;border-radius:18px;overflow-wrap:anywhere}
+.msg:not(.me).cont .bub{border-top-left-radius:6px}
+.msg.me .bub{background:var(--me);color:#fff}
+.msg.me.cont .bub{border-top-right-radius:6px}
+.msg.me .who{display:none}
+
+/* Cuối chương */
+.next{max-width:34em;margin:8px auto 0;padding:0 20px calc(env(safe-area-inset-bottom) + 40px);display:grid;gap:10px}
+.next button{width:100%;min-height:56px;border-radius:18px;padding:12px 16px;text-align:start;border:1px solid var(--line);background:var(--card)}
+.next .go{background:linear-gradient(90deg,var(--acc),var(--vio));color:#fff;border:0}
+.next small{display:block;font-size:12px;opacity:.8}.next b{font-weight:500;font-size:16px}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+/* Tranh trong chương */
+.tranh{margin:1.6em -12px;padding:0}
+.tranh img{display:block;width:100%;height:auto;border-radius:14px;background:var(--line);cursor:zoom-in}
+.tranh figcaption{font:13px/1.4 "Be Vietnam Pro",sans-serif;color:var(--soft);text-align:center;margin-top:6px}
+.xem{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.92);display:grid;place-items:center;overflow:auto;cursor:zoom-out;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.xem img{max-width:100vw;max-height:100vh;object-fit:contain}
+.tranh{margin:0 -12px 14px}.tranh img{border-radius:8px}
+</style>
+</head>
+<body style="--snen:#3a1f2b;--schu:#f1e4d6;--snhan:#d8bf94">
+<main id="home">
+  <header class="cover">
+    <div class="anh" style="background-image:url('nho/bia.webp');background-position:center 12%"></div>
+    <a class="hub" href="../">← Artos</a>
+    <h1>Hội Đồng Phạm (Comic)</h1>
+    <p>Thần hạng bét đi làm thêm</p>
+  </header>
+  <div class="wrap">
+    <button class="resume" id="resume" hidden></button>
+    <div id="toc"></div>
+    <p class="foot" id="foot"></p>
+  </div>
+</main>
+
+<div id="read" hidden>
+  <div class="bar" id="bar">
+    <div class="in">
+      <button class="ib" id="back" aria-label="Mục lục"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+      <div class="ti" id="ti"></div>
+      <button class="ib" id="aa" aria-label="Chỉnh chữ và nền" style="font:600 17px Literata,serif">Aa</button>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+  <article id="art"></article>
+  <nav class="next" id="nav"></nav>
+</div>
+
+<div class="xem" id="xem" hidden></div>
+<div class="shade" id="shade" hidden></div>
+<section class="panel" id="panel" hidden aria-label="Chỉnh chữ và nền">
+  <h3>Cỡ chữ</h3>
+  <div class="seg" id="sz"></div>
+  <h3>Nền</h3>
+  <div class="seg" id="th"></div>
+</section>
+
+<script>
+{
+const D = {"ten":"Hội Đồng Phạm (Comic)","khoa":"au-hoi-dong-pham-comic-v1","mau":{},"chuong":[{"id":"ch01","so":1,"ten":"Xin chào, tui là Clevia","chu":0,"tranh":14,"html":"\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/1.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/2.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/3.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/4.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/5.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/6.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/7.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/8.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/9.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/10.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/11.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/12.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/13.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>\n\u003cfigure class=\"tranh\">\u003cimg src=\"anh/ch01/14.webp\" width=\"1024\" height=\"1536\" loading=\"lazy\" decoding=\"async\" alt=\"\">\u003c/figure>","nho":"nho/ch01.webp","ngay":"2026-12-19"}],"phan":[{"ten":"Phần 1 · Hội Đồng Phạm xin chào","tu":1,"den":5}],"dung":"2026-12-19","moiNhat":"2026-12-19","ngayDau":"2026-12-19","anhBia":"nho/bia.webp","viTriBia":"center 12%"};
+const MAU = D.mau || {};
+const $ = (s) => document.querySelector(s);
+const K = D.khoa;
+let S = {};
+try { S = JSON.parse(localStorage.getItem(K)) || {}; } catch (e) {}
+S.pos = S.pos || {}; S.c = S.c || '2'; S.t = S.t || 'auto';
+const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {} };
+
+const ap = () => {
+  document.body.dataset.c = S.c;
+  if (S.t === 'auto') delete document.body.dataset.t; else document.body.dataset.t = S.t;
+};
+ap();
+
+
+const tim = (id) => D.chuong.find((c) => c.id === id);
+const phut = (n) => Math.max(1, Math.round(n / 230));
+const moi = (d) => d && (new Date() - new Date(d + 'T12:00:00')) / 864e5 <= 10;
+
+function home() {
+  $('#read').hidden = true; $('#home').hidden = false;
+  document.title = D.ten;
+  const last = S.last && tim(S.last);
+  const r = $('#resume');
+  if (last) {
+    const p = Math.round((S.pos[last.id] || 0) * 100);
+    r.hidden = false;
+    const sau = p >= 98 && tim(nextId(last.id));
+    const hien = sau || last;
+    r.innerHTML = `<span><small>${sau ? 'Chương tiếp theo' : p >= 98 ? 'Đã đọc tới chương mới nhất' : 'Đọc tiếp · đang ở ' + p + '%'}</small><b>Chương ${hien.so}: ${hien.ten}</b></span><span class="arr">→</span>`;
+    r.onclick = () => { location.hash = p >= 98 && tim(nextId(last.id)) ? nextId(last.id) : last.id; };
+  } else {
+    r.hidden = false;
+    const f = D.chuong[0];
+    r.innerHTML = `<span><small>Bắt đầu đọc</small><b>Chương 1: ${f.ten}</b></span><span class="arr">→</span>`;
+    r.onclick = () => { location.hash = f.id; };
+  }
+  let h = '';
+  const nhom = D.phan.length ? D.phan : [{ ten: '', tu: 1, den: 999 }];
+  for (const p of nhom) {
+    const ds = D.chuong.filter((c) => c.so >= p.tu && c.so <= p.den);
+    if (!ds.length) continue;
+    h += (p.ten ? `<h2 class="part">${p.ten}</h2>` : '') + '<ol class="toc">' + ds.map((c) => {
+      const v = S.pos[c.id], xong = v >= .98;
+      const st = c.id === S.last && !xong ? '<span class="st">Đang đọc</span>'
+        : v != null && !xong ? `<span class="st">${Math.round(v * 100)}%</span>`
+        : v == null && moi(c.ngay) && c.ngay === D.moiNhat && D.moiNhat !== D.ngayDau ? '<span class="st moi">Mới</span>' : '';
+      return `<li><button data-id="${c.id}" class="${xong ? 'xong' : c.id === S.last ? 'dang' : ''}"><span class="n">${c.so}</span><span><span class="t">${c.ten}</span><br><span class="m">${c.chu > 50 ? phut(c.chu) + ' phút' : c.tranh + ' trang'}${xong ? ' · đã đọc' : ''}</span></span>${st}</button></li>`;
+    }).join('') + '</ol>';
+  }
+  $('#toc').innerHTML = h;
+  $('#foot').textContent = `${D.chuong.length} chương · cập nhật ${D.dung.split('-').reverse().join('/')}`;
+  window.scrollTo(0, 0);
+}
+
+const nextId = (id) => { const i = D.chuong.findIndex((c) => c.id === id); return D.chuong[i + 1] ? D.chuong[i + 1].id : null; };
+
+let cur = null, busy = false;
+function read(id) {
+  const c = tim(id);
+  if (!c) return home();
+  cur = c;
+  $('#home').hidden = true; $('#read').hidden = false;
+  document.title = `Chương ${c.so}: ${c.ten} · ${D.ten}`;
+  $('#ti').textContent = `Chương ${c.so} · ${c.ten}`;
+  $('#art').innerHTML = `<div class="kick">Chương ${c.so}</div><h2>${c.ten}</h2>` + c.html;
+  for (const m of document.querySelectorAll('.msg')) { const k = MAU[m.dataset.ai]; if (k) m.style.setProperty('--c', k); }
+  const i = D.chuong.indexOf(c), tr = D.chuong[i - 1], sa = D.chuong[i + 1];
+  $('#nav').innerHTML =
+    (sa ? `<button class="go" data-id="${sa.id}"><small>Chương sau</small><b>${sa.so}. ${sa.ten}</b></button>` : `<button data-home="1"><small>Hết chương mới nhất</small><b>Về mục lục</b></button>`) +
+    (tr ? `<button data-id="${tr.id}"><small>Chương trước</small><b>${tr.so}. ${tr.ten}</b></button>` : '');
+  S.last = c.id; save();
+  $('#bar').classList.remove('away');
+  const v = S.pos[c.id] || 0;
+  busy = true;
+  const go = () => {
+    if (cur !== c) return;
+    const H = document.documentElement.scrollHeight - innerHeight;
+    window.scrollTo(0, v > 0 && v < .98 ? v * H : 0);
+  };
+  requestAnimationFrame(() => { go(); setTimeout(() => { busy = false; tick(); }, 600); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (busy) go(); });
+}
+
+let lastY = 0, t0 = 0;
+function tick() {
+  if (!cur || $('#read').hidden) return;
+  const H = document.documentElement.scrollHeight - innerHeight;
+  const y = window.scrollY;
+  const v = H > 0 ? Math.min(1, Math.max(0, y / H)) : 1;
+  $('#prog').style.width = (v * 100) + '%';
+  $('#bar').classList.toggle('away', y > lastY + 4 && y > 120);
+  if (y < lastY - 4) $('#bar').classList.remove('away');
+  lastY = y;
+  if (!busy) S.pos[cur.id] = S.pos[cur.id] >= .98 ? 1 : v;
+  const now = Date.now();
+  if (now - t0 > 800) { t0 = now; save(); }
+}
+addEventListener('scroll', tick, { passive: true });
+addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', save);
+
+function route() {
+  const h = location.hash.slice(1);
+  if (h && tim(h)) read(h); else home();
+}
+addEventListener('hashchange', route);
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-id]');
+  if (b) { location.hash = b.dataset.id; return; }
+  if (e.target.closest('button[data-home]')) { history.replaceState(null, '', location.pathname + location.search); home(); }
+});
+$('#back').onclick = () => { save(); history.replaceState(null, '', location.pathname + location.search); home(); };
+
+// Bảng chỉnh
+const CO = [['1', 'Nhỏ'], ['2', 'Vừa'], ['3', 'Lớn'], ['4', 'Rất lớn']];
+const NEN = [['auto', 'Theo máy'], ['light', 'Sáng'], ['dark', 'Tối']];
+function ve() {
+  $('#sz').innerHTML = CO.map(([k, n]) => `<button data-sz="${k}" aria-pressed="${S.c === k}">${n}</button>`).join('');
+  $('#th').innerHTML = NEN.map(([k, n]) => `<button data-th="${k}" aria-pressed="${S.t === k}">${n}</button>`).join('');
+}
+const mo = (on) => { $('#panel').hidden = !on; $('#shade').hidden = !on; if (on) ve(); };
+$('#aa').onclick = () => mo(true);
+$('#shade').onclick = () => mo(false);
+$('#panel').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-sz]'), b = e.target.closest('[data-th]');
+  if (!a && !b) return;
+  const H = document.documentElement.scrollHeight - innerHeight, v = H > 0 ? scrollY / H : 0;
+  if (a) S.c = a.dataset.sz;
+  if (b) S.t = b.dataset.th;
+  save(); ap(); ve();
+  if (a) { const H2 = document.documentElement.scrollHeight - innerHeight; window.scrollTo(0, v * H2); }
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape') mo(false); });
+
+// Chạm tranh để xem to
+document.addEventListener('click', (e) => {
+  const im = e.target.closest('.tranh img');
+  if (im) { const x = $('#xem'); x.innerHTML = `<img src="${im.getAttribute('src')}" alt="">`; x.hidden = false; return; }
+  if (e.target.closest('#xem')) $('#xem').hidden = true;
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#xem').hidden = true; });
+
+route();
+}
+</script>
+</body>
+</html>
