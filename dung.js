@@ -132,6 +132,7 @@ for (const slug of dsTruyen) {
   const cfg = JSON.parse(fs.readFileSync(path.join(tm, 'truyen.json'), 'utf8'));
   const bia = fs.existsSync(path.join(tm, 'bia.svg')) ? fs.readFileSync(path.join(tm, 'bia.svg'), 'utf8') : '';
   const an = new Set((cfg.an || []).map(Number));
+  const khoaCh = new Set((cfg.dangKhoa || []).map(Number)); // chương đăng tạm, hiện ổ khoá trong mục lục, chưa mở đọc
   console.log(`${cfg.ten}`);
   const chuong = fs.readdirSync(tm).filter((f) => /^ch\d+\.md$/.test(f)).sort().map((f) => {
     const so = parseInt(f.match(/\d+/)[0], 10);
@@ -150,6 +151,7 @@ for (const slug of dsTruyen) {
     const chu = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     console.log(`  ${id}  ${ten}  (${chu} chữ${tranh.length ? ', ' + tranh.length + ' tranh' : ''})`);
     const nho = tranh.length && fs.existsSync(path.join(tmAnh, tranh[0].anh)) ? anhNho(tm, slug, id + '/' + tranh[0].anh, id + '.webp', 360) : null;
+    if (khoaCh.has(so)) { console.log(`  ${id} đang khoá`); return { id, so, ten, chu: 0, tranh: tranh.length, html: '', nho, ngay: null, kh: 1 }; }
     return { id, so, ten, chu, tranh: tranh.length, html, nho, ngay: ngayThem(path.join(tm, f)) };
   }).filter(Boolean);
 
@@ -176,8 +178,8 @@ for (const slug of dsTruyen) {
   fs.mkdirSync(path.join(RA, slug), { recursive: true });
   fs.writeFileSync(path.join(RA, slug, 'index.html'), ra);
   tatCa.push({ slug, ten: cfg.ten, phuDe: cfg.phuDe || '', moTa: cfg.moTa || '', bia, css: cfg.css || '',
-    soChuong: chuong.length, tong: (cfg.phan || []).reduce((a, p) => Math.max(a, p.den), 0),
-    khoa: 'au-' + slug + '-v1', chuong: chuong.map((c) => ({ id: c.id, so: c.so, ten: c.ten, nho: c.nho && slug + '/' + c.nho })),
+    soChuong: chuong.filter((c) => !c.kh).length, tong: (cfg.phan || []).reduce((a, p) => Math.max(a, p.den), 0),
+    khoa: 'au-' + slug + '-v1', chuong: chuong.filter((c) => !c.kh).map((c) => ({ id: c.id, so: c.so, ten: c.ten, nho: c.nho && slug + '/' + c.nho })),
     dung: homNay, moiNhat, ngayDau, anhBia: anhBia && slug + '/' + anhBia, anhDung: anhDung && slug + '/' + anhDung,
     viTriBia: cfg.viTriBia || 'center', nhan: cfg.nhan || [], mau3: m3 });
 }

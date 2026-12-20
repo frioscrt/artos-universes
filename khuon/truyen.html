@@ -52,6 +52,7 @@ body:has(#home:not([hidden])){background:var(--snen)}
 .toc button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:start;
   background:color-mix(in srgb,var(--schu) 7%,var(--snen));border-radius:18px;padding:10px 12px;min-height:62px;transition:transform .15s}
 .toc button:active{transform:scale(.985)}
+.toc button.khoa{opacity:.55;cursor:default}.toc button.khoa:active{transform:none}
 .toc .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:900 17px/1 "Be Vietnam Pro",sans-serif;background:var(--schu);color:var(--snen)}
 .toc .t{font-weight:700;font-size:15.5px;line-height:1.3}
 .toc .m{font-size:12.5px;opacity:.7}
@@ -172,7 +173,8 @@ const ap = () => {
 ap();
 
 
-const tim = (id) => D.chuong.find((c) => c.id === id);
+const MO = D.chuong.filter((c) => !c.kh); // chương đã mở đọc (chương khoá chỉ hiện trong mục lục)
+const tim = (id) => MO.find((c) => c.id === id);
 const phut = (n) => Math.max(1, Math.round(n / 230));
 const moi = (d) => d && (new Date() - new Date(d + 'T12:00:00')) / 864e5 <= 10;
 
@@ -190,7 +192,7 @@ function home() {
     r.onclick = () => { location.hash = p >= 98 && tim(nextId(last.id)) ? nextId(last.id) : last.id; };
   } else {
     r.hidden = false;
-    const f = D.chuong[0];
+    const f = MO[0];
     r.innerHTML = `<span><small>Bắt đầu đọc</small><b>Chương 1: ${f.ten}</b></span><span class="arr">→</span>`;
     r.onclick = () => { location.hash = f.id; };
   }
@@ -200,6 +202,7 @@ function home() {
     const ds = D.chuong.filter((c) => c.so >= p.tu && c.so <= p.den);
     if (!ds.length) continue;
     h += (p.ten ? `<h2 class="part">${p.ten}</h2>` : '') + '<ol class="toc">' + ds.map((c) => {
+      if (c.kh) return `<li><button class="khoa" disabled><span class="n">${c.so}</span><span><span class="t">${c.ten}</span><br><span class="m">Đang vẽ tiếp · sắp mở</span></span><span class="st">🔒</span></button></li>`;
       const v = S.pos[c.id], xong = v >= .98;
       const st = c.id === S.last && !xong ? '<span class="st">Đang đọc</span>'
         : v != null && !xong ? `<span class="st">${Math.round(v * 100)}%</span>`
@@ -208,11 +211,11 @@ function home() {
     }).join('') + '</ol>';
   }
   $('#toc').innerHTML = h;
-  $('#foot').textContent = `${D.chuong.length} chương · cập nhật ${D.dung.split('-').reverse().join('/')}`;
+  $('#foot').textContent = `${MO.length} chương · cập nhật ${D.dung.split('-').reverse().join('/')}`;
   window.scrollTo(0, 0);
 }
 
-const nextId = (id) => { const i = D.chuong.findIndex((c) => c.id === id); return D.chuong[i + 1] ? D.chuong[i + 1].id : null; };
+const nextId = (id) => { const i = MO.findIndex((c) => c.id === id); return MO[i + 1] ? MO[i + 1].id : null; };
 
 let cur = null, busy = false;
 function read(id) {
@@ -224,7 +227,7 @@ function read(id) {
   $('#ti').textContent = `Chương ${c.so} · ${c.ten}`;
   $('#art').innerHTML = `<div class="kick">Chương ${c.so}</div><h2>${c.ten}</h2>` + c.html;
   for (const m of document.querySelectorAll('.msg')) { const k = MAU[m.dataset.ai]; if (k) m.style.setProperty('--c', k); }
-  const i = D.chuong.indexOf(c), tr = D.chuong[i - 1], sa = D.chuong[i + 1];
+  const i = MO.indexOf(c), tr = MO[i - 1], sa = MO[i + 1];
   $('#nav').innerHTML =
     (sa ? `<button class="go" data-id="${sa.id}"><small>Chương sau</small><b>${sa.so}. ${sa.ten}</b></button>` : `<button data-home="1"><small>Hết chương mới nhất</small><b>Về mục lục</b></button>`) +
     (tr ? `<button data-id="${tr.id}"><small>Chương trước</small><b>${tr.so}. ${tr.ten}</b></button>` : '');
