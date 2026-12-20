@@ -4,16 +4,43 @@
  "moTa": "Thiên đình cắt ngân sách, bảy vị thần không ai thờ bị đá xuống trần. Họ mở dịch vụ cho thuê diễn viên. Clevia là người bình thường duy nhất.",
  "toi": "Clevia",
  "phan": [
-  {"ten": "Phần 1 · Hội Đồng Phạm xin chào", "tu": 1, "den": 5},
-  {"ten": "Phần 2 · Càng gỡ càng rối", "tu": 6, "den": 10},
-  {"ten": "Phần 3 · Đối thủ", "tu": 11, "den": 15},
-  {"ten": "Phần 4 · Lượt tin cuối", "tu": 16, "den": 20}
+  {
+   "ten": "Phần 1 · Hội Đồng Phạm xin chào",
+   "tu": 1,
+   "den": 5
+  },
+  {
+   "ten": "Phần 2 · Càng gỡ càng rối",
+   "tu": 6,
+   "den": 10
+  },
+  {
+   "ten": "Phần 3 · Đối thủ",
+   "tu": 11,
+   "den": 15
+  },
+  {
+   "ten": "Phần 4 · Lượt tin cuối",
+   "tu": 16,
+   "den": 20
+  }
  ],
  "mau": {},
  "css": ".tranh{margin:0 -12px 14px}.tranh img{border-radius:8px}",
  "an": [],
  "anhBia": "bia/b1.webp",
  "viTriBia": "center 40%",
- "nhan": ["Comic", "Chibi", "Hài"],
- "mau3": {"nen": "#3a1f2b", "chu": "#f1e4d6", "nhan": "#d8bf94"}
+ "nhan": [
+  "Comic",
+  "Chibi",
+  "Hài"
+ ],
+ "mau3": {
+  "nen": "#3a1f2b",
+  "chu": "#f1e4d6",
+  "nhan": "#d8bf94"
+ },
+ "dangKhoa": [
+  7
+ ]
 }
