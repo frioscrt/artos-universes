@@ -130,6 +130,15 @@ const dsTruyen = JSON.parse(fs.readFileSync(path.join(GOC, 'truyen/thu-tu.json')
 for (const slug of dsTruyen) {
   const tm = path.join(GOC, 'truyen', slug);
   const cfg = JSON.parse(fs.readFileSync(path.join(tm, 'truyen.json'), 'utf8'));
+  // Truyện có trang riêng (trangRieng): chép nguyên thư mục trang/, chỉ lấy thẻ cho trang chủ.
+  if (cfg.trangRieng) {
+    console.log(`${cfg.ten} (trang riêng)`);
+    fs.cpSync(path.join(tm, 'trang'), path.join(RA, slug), { recursive: true });
+    const ngay = ngayThem(path.join(tm, 'truyen.json'));
+    tatCa.push({ slug, ten: cfg.ten, moTa: cfg.moTa || '', chuong: [], nut: cfg.nut, so: cfg.so, moiNhat: ngay, ngayDau: ngay,
+      anhBia: slug + '/' + cfg.anhBia, viTriBia: cfg.viTriBia || 'center', nhan: cfg.nhan || [], mau3: cfg.mau3 || {} });
+    continue;
+  }
   const bia = fs.existsSync(path.join(tm, 'bia.svg')) ? fs.readFileSync(path.join(tm, 'bia.svg'), 'utf8') : '';
   const an = new Set((cfg.an || []).map(Number));
   const khoaCh = new Set((cfg.dangKhoa || []).map(Number)); // chương đăng tạm, hiện ổ khoá trong mục lục, chưa mở đọc

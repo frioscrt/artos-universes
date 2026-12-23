@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Artos Universes</title>
-<meta name="description" content="Trang đọc các truyện thuộc vũ trụ Artos: Project Artos 07, Hội Đồng Phạm, After Curfew.">
+<meta name="description" content="Trang đọc các truyện thuộc vũ trụ Artos: Project Artos 07, Hội Đồng Phạm, After Curfew, Vườn Sao Chổi.">
 <meta name="theme-color" content="#ece8e1">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,9 +82,9 @@ $('ds').innerHTML = D.map((t) => {
   const cuoi = t.chuong[t.chuong.length - 1];
   const xong = t.tong && t.soChuong >= t.tong;
   const nhan = moi(t.moiNhat) && t.moiNhat !== t.ngayDau ? `MỚI · CH.${cuoi.so}` : moi(t.moiNhat) ? 'TRUYỆN MỚI' : xong ? 'TRỌN BỘ' : '';
-  const nut = last ? `Đọc tiếp ch.${last.so}` : 'Bắt đầu đọc';
+  const nut = last ? `Đọc tiếp ch.${last.so}` : t.nut || 'Bắt đầu đọc';
   const dich = last ? `${t.slug}/#${last.id}` : `${t.slug}/`;
-  const so = t.tong && t.tong > t.soChuong ? `${t.soChuong}/${t.tong} chương` : `${t.soChuong} chương`;
+  const so = t.so ? t.so : t.tong && t.tong > t.soChuong ? `${t.soChuong}/${t.tong} chương` : `${t.soChuong} chương`;
   const m = t.mau3 || {};
   return `<a class="card" href="${dich}" style="--bg:${m.nen || '#2c2a28'};--fg:${m.chu || '#f3eee6'};--ac:${m.nhan || '#d8bf94'}">
     <div class="im" style="${t.anhBia ? `background-image:url('${t.anhBia}');` : ''}background-position:${t.viTriBia || 'center'}"></div>

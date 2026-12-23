@@ -21,6 +21,10 @@ Chương được viết ở repo `frioscrt/artos07` (`story/ten-nguoi-khac/`, `
 | `khuon/` | Khuôn trang chủ và trang truyện. |
 | `docs/` | Trang đã dựng; GitHub Pages đọc thẳng thư mục này. **Không sửa tay.** |
 
+## Vườn Sao Chổi (trang riêng)
+
+`truyen/vuon-sao-choi/` không có chương: `"trangRieng": true` thì `dung.js` chép nguyên `trang/` sang `docs/vuon-sao-choi/` và chỉ làm thẻ ở trang chủ. Nguồn là repo `frioscrt/the-little-chaos-club`, thư mục `web/vuon-sao-choi/`: sửa ở đó, chép đè vào `trang/`, `node dung.js`, commit, đẩy.
+
 ## Đăng một chương mới (Claude làm)
 
 1. Chương đã nằm trong artos07: `node lay-chuong.js` (chép chương mới/đã sửa sang đây rồi tự dựng lại `docs/`).

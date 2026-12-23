@@ -1,0 +1,11 @@
+{
+ "ten": "Vườn Sao Chổi",
+ "moTa": "Tám đứa, một khu vườn đêm, toàn chuyện ngớ ngẩn. Đọc xong truyện nào thì chơi luôn trò của truyện đó.",
+ "trangRieng": true,
+ "nut": "Vào vườn",
+ "so": "5 truyện · 5 trò",
+ "anhBia": "hinh/truyen/bia-1.webp",
+ "viTriBia": "center 30%",
+ "nhan": ["Comic", "Chibi", "Trò chơi"],
+ "mau3": { "nen": "#3a2150", "chu": "#fff3dc", "nhan": "#ffd45c" }
+}
