@@ -44,11 +44,12 @@ const Vuon = (() => {
     }
     scrollTo({ top: 0, behavior: 'instant' });
     $('ten').textContent = game.name;
-    const story = games.find(g => g.game === game.id);
+    const story = games.find(g => g.games?.includes(game.id));
     $('doc').hidden = !story;
     if (story) $('doc').href = `#${story.id}`;
     $('san').className = game.look || '';
     $('san').replaceChildren(...(game.rule ? [el('p', { className: 'luat', textContent: game.rule })] : []));
+    $('tro-khac').replaceChildren(...(story ? [el('h3', { textContent: 'Trò khác của truyện này' }), Vuon.shelf(story.games.filter(id => id !== game.id))] : []));
     close = game.open($('san')) || null;
   }
   return { add: g => games.push(g), find, start() { addEventListener('hashchange', show); show(); }, el, button, talker, finish, shuffle, pick, animate, memory, picture };
