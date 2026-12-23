@@ -4,7 +4,7 @@
   const W = 600, H = 750, INK = '#3b2a35', FONT = '"Baloo 2","Be Vietnam Pro",sans-serif';
   const pictures = {};
   const load = name => pictures[name] ??= new Promise(done => { const i = new Image(); i.onload = i.onerror = () => { i.ready = i.naturalWidth > 0; pictures[name].image = i; done(); }; i.src = picture(name); });
-  Vuon.pictureOf = name => { const i = pictures[name]?.image; return i?.ready ? i : null; };
+  Vuon.pictureOf = name => { load(name); const i = pictures[name]?.image; return i?.ready ? i : null; };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const rand = (a, b) => a + Math.random() * (b - a);
 

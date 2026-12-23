@@ -213,3 +213,4 @@ a.nut{display:grid;place-items:center;color:inherit;text-decoration:none}
   .bay div{flex-direction:column;text-align:center;font-size:13px;gap:2px;padding:6px 4px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ke-tro:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}

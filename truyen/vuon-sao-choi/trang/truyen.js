@@ -1,11 +1,14 @@
-// The five comics and the eight profiles, in reading order.
+// The fourteen comics and the eight profiles, in reading order.
 {
   const { el, memory } = Vuon;
   const STORIES = [
     ['Khăn đâu rồi', 3, ['luke-ngo', 'hao-quang', 'khan']], ['Sát thủ đánh cờ', 4, ['bit-mieng', 'ma-que', 'co']], ['Dẫn đường về nhà', 4, ['da-vung', 'ngua-leo-cay', 'me-cung']],
     ['Để khi nào rảnh', 3, ['ghim-them', 'ranh-khong', 'bingo']], ['Trà sữa, ly nhỏ', 3, ['gio-cao-diem', 'khay-mop', 'quay-tra']],
+    ['Con màu trắng', 3, ['ngua', 'tam-ngua', 'ngua-chen']], ['Hay á', 3, ['hay-a', 'gat-dau', 'day-di']], ['Cánh cửa', 3, ['cua', 'cua-mo']],
+    ['Bồ câu đưa thư', 3, ['bo-cau', 'thu-bay', 'nem-bo-cau']], ['Tìm đèn', 3, ['den', 'nho-cho', 'giu-lua']], ['Củ cải', 3, ['cu-cai', 'ba-tu', 'xat-cu-cai']],
+    ['Dạ', 3, ['da', 'vong-lau-dai', 'rong-ran']], ['Chỗ an toàn nhất', 3, ['cat-ky', 'cua-ai', 'go-tuong']], ['Khoá cửa chưa', 3, ['khoa', 'van-khoa', 'chia-nao']],
   ];
-  const COLOURS = ['#cfe08c', '#f7c8a8', '#c4dc9a', '#d9c4ee', '#ffd98f'];
+  const COLOURS = ['#cfe08c', '#f7c8a8', '#c4dc9a', '#d9c4ee', '#ffd98f', '#b9dcc4', '#e6b8d2', '#cfe3f2', '#b9c9ee', '#f5c07a', '#e3dca0', '#a9dccb', '#f3b9b9', '#c9e59a'];
   const PEOPLE = [
     ['Noah', 'Sao Hoả'], ['Riina', 'Sao Sao á'], ['Sylvie', 'Sao Kê'], ['Luke', 'Sao Chửi (chổi)'], ['Clevia', 'Sao Dzậy'], ['Silas', 'Sao Nói Hoài Vậy'], ['Noid', 'Sao Đâu'], ['Leon', 'Sao Cũng Được'],
   ];
