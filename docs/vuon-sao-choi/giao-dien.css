@@ -9,18 +9,28 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 :focus-visible{outline:4px solid var(--do);outline-offset:3px}
 img{max-width:100%;display:block}
 
-/* the garden: map beside the stories, stacked on a phone */
+/* the garden: Riina's ball beside the stories, stacked on a phone */
 #vuon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;max-width:1280px;margin:auto;padding:24px;align-items:start}
-.ban-ve{position:sticky;top:24px;border-radius:30px;overflow:hidden;width:100%;max-width:calc((100vh - 48px)*.75);justify-self:end;color:#fff3dc}
-.tranh{position:relative;container-type:inline-size}
-.tranh img{width:100%;height:auto}
-h1{position:absolute;top:1.8%;left:0;right:0;text-align:center;font-size:11.4cqw;font-weight:800;color:#ffe3ae;-webkit-text-stroke:2.2cqw #2f1a3d;paint-order:stroke fill}
-.ban-ve>p{position:absolute;left:5%;right:5%;bottom:2.2%;padding:12px 18px;background:var(--giay);border:var(--vien);border-radius:18px;color:var(--ink);font-weight:600;font-size:14.5px;text-wrap:balance;line-height:1.4;text-align:center}
-.luong{position:absolute;width:38%;height:14%;transform:translate(-50%,-68%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-decoration:none;white-space:nowrap;line-height:1.1;border-radius:50%}
-.luong b{font:700 max(11px,2.5cqw)/1.1 "Baloo 2",sans-serif;color:#4a2a1c;position:absolute;top:68%;transform:translateY(-50%)}
-.luong span{font:700 max(12.5px,2.9cqw)/1.1 "Baloo 2",sans-serif;color:#ffe9bd;-webkit-text-stroke:5px #33203f;paint-order:stroke fill;position:absolute;top:calc(68% + 3.6cqw);transition:transform .15s}
-.luong:hover{background:radial-gradient(closest-side,#fff3b850,transparent)}
-.luong:hover span{transform:scale(1.12)}
+.ban-ve{position:sticky;top:24px;aspect-ratio:3/4;container-type:inline-size;border-radius:30px;overflow:hidden;width:100%;max-width:calc((100vh - 48px)*.75);justify-self:end;background:#2c1744}
+.canh{position:absolute;inset:0}
+.canh>img,.canh>canvas{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;top:3%;left:0;right:0;text-align:center;font-size:12cqw;font-weight:800;color:#ffe3ae;-webkit-text-stroke:2.2cqw #2f1a3d;paint-order:stroke fill}
+/* the ball sits at 49.8% 70.7% of the picture */
+.bam-cau{position:absolute;left:27.5%;top:54%;width:44.6%;height:33%;border:0;border-radius:50%;background:none}
+.bam-cau:hover{background:radial-gradient(circle,#fff3b83d,transparent 68%)}
+.moi{position:absolute;left:50%;top:95.5%;transform:translate(-50%,-50%);padding:6px 16px;border:var(--vien);border-radius:99px;background:#ffd45c;font-weight:700;font-size:max(14px,3cqw);white-space:nowrap;pointer-events:none;animation:nhun 1.6s ease-in-out infinite}
+@keyframes nhun{50%{transform:translate(-50%,-75%)}}
+.ngoai{transition:transform .7s ease-in;transform-origin:49.8% 70%}
+.trong{clip-path:circle(0% at 49.8% 70.7%);visibility:hidden;transition:clip-path .75s cubic-bezier(.5,0,.3,1),visibility 0s .75s}
+.mo .ngoai{transform:scale(1.7)}
+.mo .trong{clip-path:circle(150% at 49.8% 70.7%);visibility:visible;transition:clip-path .75s cubic-bezier(.5,0,.3,1),visibility 0s}
+.lien :is(.ngoai,.trong){transition:none}
+.sao{position:absolute;width:44%;height:21%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:#fff;text-align:center;text-decoration:none;white-space:nowrap;line-height:1.05;border-radius:24px;opacity:0}
+.sao b{font:800 max(16px,5cqw)/1 "Baloo 2",sans-serif;color:var(--mau);-webkit-text-stroke:6px #2f1a3d;paint-order:stroke fill;transition:transform .15s}
+.sao:hover b{transform:scale(1.1)}
+.mo .sao{opacity:1;transition:opacity .4s 1s}
+.lien .sao{transition:none!important}
+.ra-cau{position:absolute;left:50%;bottom:1.5%;transform:translateX(-50%);min-height:44px;padding:4px 18px;border:var(--vien);border-radius:99px;background:var(--giay);font-weight:700;font-size:15px;white-space:nowrap}
 #cac-truyen{display:grid;gap:26px;max-width:600px;padding-bottom:8px}
 #cac-truyen article{position:relative;border:var(--vien);border-radius:28px;background:var(--nen);box-shadow:0 7px 0 #1c0d2c}
 .bia{display:block;border-bottom:var(--vien);border-radius:24px 24px 0 0;overflow:hidden}
@@ -173,7 +183,6 @@ a.nut{display:grid;place-items:center;color:inherit;text-decoration:none}
   .ban-ve{grid-row:auto}
   .ve-nha{grid-column:1}
   .ban-ve{position:relative;top:0;max-width:none;border-radius:0}
-  .ban-ve>p{position:relative;left:0;right:0;bottom:0;margin:-26px 14px 0;padding:12px 14px;font-size:15px}
   #cac-truyen{padding:0 14px;max-width:none}
   #san.doc{padding-inline:0;gap:8px}
   .trang{border-radius:0}

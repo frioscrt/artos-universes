@@ -6,10 +6,8 @@
     ['Để khi nào rảnh', 3, ['ghim-them', 'ranh-khong', 'bingo']], ['Trà sữa, ly nhỏ', 3, ['gio-cao-diem', 'khay-mop', 'quay-tra']],
   ];
   const COLOURS = ['#cfe08c', '#f7c8a8', '#c4dc9a', '#d9c4ee', '#ffd98f'];
-  // Sign position in the painting, in percent of its width and height.
   const PEOPLE = [
-    ['Riina', 'Sao Sao á', 25.6, 34.9], ['Leon', 'Sao Cũng Được', 74.2, 35.4], ['Clevia', 'Sao Dzậy', 21.8, 49.6], ['Noid', 'Sao Đâu', 76, 49.8],
-    ['Sylvie', 'Sao Kê', 22.4, 63.8], ['Silas', 'Sao Nói Hoài Vậy', 76, 64.5], ['Luke', 'Sao Chửi (chổi)', 21.4, 79.6], ['Noah', 'Sao Hoả', 76.3, 80.1],
+    ['Noah', 'Sao Hoả'], ['Riina', 'Sao Sao á'], ['Sylvie', 'Sao Kê'], ['Luke', 'Sao Chửi (chổi)'], ['Clevia', 'Sao Dzậy'], ['Silas', 'Sao Nói Hoài Vậy'], ['Noid', 'Sao Đâu'], ['Leon', 'Sao Cũng Được'],
   ];
 
   // One full page. On a phone the lettering is small, so a tap doubles the page around that point.
@@ -62,12 +60,7 @@
     });
   });
 
-  Vuon.home = ({ map, list }) => {
-    if (!map.children.length) map.append(...PEOPLE.map(([name, star, x, y]) => {
-      const link = el('a', { className: 'luong', href: `#ho-so-${name.toLowerCase()}` }, el('b', { textContent: name }), el('span', { textContent: star }));
-      link.style.left = `${x}%`; link.style.top = `${y}%`;
-      return link;
-    }));
+  Vuon.home = list => {
     const read = memory.read('da-doc', []);
     list.replaceChildren(...STORIES.map(([name, , games], i) => {
       const card = el('article', {},

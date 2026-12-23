@@ -37,7 +37,8 @@ const Vuon = (() => {
     $('choi').className = game?.kind || 'tro';
     document.title = game ? `${game.name} · Vườn Sao Chổi` : 'Vườn Sao Chổi';
     if (!game) {
-      Vuon.home({ map: $('ban-do'), list: $('cac-truyen') });
+      Vuon.opening($('mo-dau'));
+      Vuon.home($('cac-truyen'));
       scrollTo({ top: homeScroll, behavior: 'instant' });
       atHome = true;
       return;
