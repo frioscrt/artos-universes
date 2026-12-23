@@ -47,21 +47,17 @@
     },
   });
 
-  const KNIGHT = new Path2D('M-29 0Q-31-14-18-19Q-22-46-4-58Q-16-54-26-45Q-37-41-36-54Q-31-76-14-91L-13-108L0-96Q33-90 26-48Q22-30 19-19Q31-14 29 0Z');
-  const ROOK = new Path2D('M-29 0Q-30-14-19-19L-15-66L-25-72V-96H-13V-86H-6V-96H6V-86H13V-96H25V-72L15-66L19-19Q30-14 29 0Z');
-  const BISHOP = new Path2D('M-29 0Q-30-14-16-18Q-8-34-9-48Q-26-62-17-80Q-10-94-3-98A7 7 0 1 1 5-98L-1-76L6-74L12-90Q25-68 9-48Q8-34 16-18Q30-14 29 0Z');
-  const KING = new Path2D('M-29 0Q-30-14-17-19L-13-50Q-34-66-20-80Q-10-86-4-78V-92H-13V-100H-4V-110H4V-100H13V-92H4V-78Q10-86 20-80Q34-66 13-50L17-19Q30-14 29 0Z');
   const N = 5;
   const PIECES = [
-    { name: 'Con mã', rule: 'đi chữ L', path: KNIGHT, ok: ([a, b]) => a * b === 2 },
-    { name: 'Con xe', rule: 'đi thẳng', path: ROOK, ok: ([a, b]) => a === 0 || b === 0 },
-    { name: 'Con tượng', rule: 'đi chéo', path: BISHOP, ok: ([a, b]) => a === b },
-    { name: 'Ông vua', rule: 'đi một ô', path: KING, ok: ([a, b]) => Math.max(a, b) === 1 },
+    { name: 'Con mã', rule: 'đi chữ L', look: 'ma-toi', ok: ([a, b]) => a * b === 2 },
+    { name: 'Con xe', rule: 'đi thẳng', look: 'xe-toi', ok: ([a, b]) => a === 0 || b === 0 },
+    { name: 'Con tượng', rule: 'đi chéo', look: 'tuong-toi', ok: ([a, b]) => a === b },
+    { name: 'Ông vua', rule: 'đi một ô', look: 'vua-toi', ok: ([a, b]) => Math.max(a, b) === 1 },
   ];
   Vuon.legal = (piece, from, to) => PIECES[piece].ok([Math.abs(from[0] - to[0]), Math.abs(from[1] - to[1])]);
 
   Vuon.quick({
-    id: 'ma-que', name: 'Con mã nó què hả?', cover: 'luke-khong-tin', colour: '#cdbcf0', unit: 'nước', scene: 'phong-co', focus: 0.5, pics: ['luke-quat', 'luke', 'silas-cam-ma', 'silas-xin-thua', 'luke-khong-hao'],
+    id: 'ma-que', name: 'Con mã nó què hả?', cover: 'luke-khong-tin', colour: '#cdbcf0', unit: 'nước', scene: 'phong-co', focus: 0.5, pics: ['luke-quat', 'luke', 'silas-cam-ma', 'silas-xin-thua', 'luke-khong-hao', 'do/o-toi', 'do/o-sang', 'do/ma-toi', 'do/xe-toi', 'do/tuong-toi', 'do/vua-toi'],
     how: 'Silas đang im nên đánh cờ rất ngu. Nước nào sai luật thì bấm CHỬI. Nước đúng thì nhịn, đừng chửi oan.',
     make(api) {
       const S = 82, X = 95, Y = 90, ANGRY = { 0: 'Con mã nó què hả?', 1: 'Xe đi đâu vậy trời?', 2: 'Tượng mà đi vậy á?', 3: 'Vua gì chạy lẹ dữ!' };
@@ -89,11 +85,11 @@
         },
         draw(p) {
           const g = p.g; p.back('phong-co', 0.5); p.box(X - 14, Y - 14, S * N + 28, S * N + 28, 16, '#5b3550');
-          for (let c = 0; c < N; c++) for (let r = 0; r < N; r++) { g.fillStyle = (c + r) % 2 ? '#a985b8' : '#fff0d6'; g.fillRect(X + c * S, Y + r * S, S, S); }
+          for (let c = 0; c < N; c++) for (let r = 0; r < N; r++) p.thing((c + r) % 2 ? 'o-toi' : 'o-sang', X + (c + 0.5) * S, Y + (r + 0.5) * S, S);
           const mid = ([c, r]) => [X + (c + 0.5) * S, Y + (r + 0.5) * S], [ax, ay] = mid(from), [bx, by] = mid(to), k = Math.min(1, t / 0.38), e = k * (2 - k);
           g.fillStyle = '#ffd45c88'; g.fillRect(ax - S / 2, ay - S / 2, S, S);
           if (k >= 1) { g.setLineDash([4, 12]); g.lineCap = 'round'; g.lineWidth = 7; g.strokeStyle = '#e2574c'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); g.setLineDash([]); g.lineCap = 'butt'; }
-          g.save(); g.translate(ax + (bx - ax) * e, ay + (by - ay) * e + 32 - Math.sin(k * Math.PI) * 30); g.scale(0.64, 0.64); g.fillStyle = '#4b2f55'; g.strokeStyle = '#fff'; g.lineWidth = 8; g.lineJoin = 'round'; g.stroke(PIECES[kind].path); g.fill(PIECES[kind].path); g.restore();
+          p.img(`do/${PIECES[kind].look}`, ax + (bx - ax) * e, ay + (by - ay) * e + 36 - Math.sin(k * Math.PI) * 30, kind === 3 ? 88 : 76);
           p.box(X - 14, 530, S * N + 28, 12, 6, '#fffaf2', '#3b2a35', 3); g.fillStyle = '#b9d46a'; g.fillRect(X - 11, 533, (S * N + 22) * Math.max(0, 1 - t / span), 6);
           p.text(`${PIECES[kind].name} ${PIECES[kind].rule}`, 300, 566, 28, { fill: '#fff', line: '#3b2a35' });
           p.box(212, 600, 340, 112, 40, judged ? '#b5a3ab' : '#e2574c'); p.text('CHỬI!', 382, 660, 60, { fill: '#fff', line: '#3b2a35' });

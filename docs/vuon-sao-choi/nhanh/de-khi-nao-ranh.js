@@ -1,14 +1,15 @@
 // Story 4 quick games: stack the scrolls on Leon; ask the crystal ball for a free day.
 {
   const INK = '#3b2a35', TITLES = ['Nấu súp củ cải', 'Viết bài luận cho hay', '100 từ vựng tiếng Rồng', 'Gọt khoai bằng phép', 'Cách sắp xếp thời gian', 'Dậy sớm mỗi ngày', 'Bụng phẳng 7 phút', 'Đọc nhanh gấp ba', 'Trồng hành trong ly', 'Gấp áo kiểu mới', 'Bớt lưu bài lại', 'Uống đủ nước', 'Học đàn trong 5 ngày', 'Dọn phòng một lần'];
+  const SCROLLS = ['cuon-kem', 'cuon-hong', 'cuon-xanh-la', 'cuon-xanh-duong', 'cuon-tim'];
 
   Vuon.quick({
-    id: 'ghim-them', name: 'Ghim thêm một cuộn', cover: 'riina-ghim', colour: '#d9c4ee', unit: 'cuộn', lives: 0, scene: 'hanh-lang', focus: 0.5, pics: ['leon-uong', 'riina-rut', 'leon-nghien'],
+    id: 'ghim-them', name: 'Ghim thêm một cuộn', cover: 'riina-ghim', colour: '#d9c4ee', unit: 'cuộn', lives: 0, scene: 'hanh-lang', focus: 0.5, pics: ['leon-uong', 'riina-rut', 'leon-nghien', ...SCROLLS.map(s => `do/${s}`)],
     how: 'Chạm để thả cuộn giấy xuống đống đang có. Lệch bao nhiêu là rách bấy nhiêu. Leon đang ngủ ở dưới.',
     make(api) {
-      const TALL = 44, FLOOR = 610, COLOURS = ['#fff0cf', '#ffe0d6', '#e4efc6', '#dfe6fb', '#f1dcf5'];
+      const TALL = 42, FLOOR = 610;
       let pile = [{ x: 300, w: 270, title: 'Đọc sau', c: 0 }], cam = 0, dir = 1, now, falling = null, scraps = [], wobble = 0, row = 0, zed = 0, said = '', saidFor = 0;
-      const fresh = () => { const w = pile.at(-1).w; dir *= -1; now = { x: dir > 0 ? -w / 2 + 40 : 560 + w / 2, w, title: TITLES[(pile.length - 1) % TITLES.length], c: pile.length % COLOURS.length }; };
+      const fresh = () => { const w = pile.at(-1).w; dir *= -1; now = { x: dir > 0 ? -w / 2 + 40 : 560 + w / 2, w, title: TITLES[(pile.length - 1) % TITLES.length], c: pile.length % SCROLLS.length }; };
       fresh();
       return {
         down() {
@@ -43,11 +44,16 @@
       function level(i) { return FLOOR - i * TALL; }
     },
   });
+  // A scroll resting on y whose paper is w wide; the knobs stick out. Only the plain middle is stretched.
   function roll(p, x, y, w, c, title) {
-    const fill = ['#fff0cf', '#ffe0d6', '#e4efc6', '#dfe6fb', '#f1dcf5'][c], g = p.g;
-    p.box(x - w / 2, y - 40, w, 40, 7, fill, INK, 3.5);
-    if (w > 46) for (const s of [-1, 1]) { g.beginPath(); g.ellipse(x + s * (w / 2 - 9), y - 20, 7, 17, 0, 0, 7); g.fillStyle = '#d9b98c'; g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); }
-    if (title) { let size = 21; g.font = `800 ${size}px "Baloo 2",sans-serif`; const wide = g.measureText(title).width; if (wide > w - 48) size *= (w - 48) / wide; if (size > 9) p.text(title, x, y - 19, size); }
+    const g = p.g, i = Vuon.pictureOf(`do/${SCROLLS[c]}`);
+    if (!i) return;
+    const H = 44, k = H / i.naturalHeight, KNOB = 38, LEFT = 156, RIGHT = 100, W = i.naturalWidth, inner = (LEFT + RIGHT - 2 * KNOB) * k, squeeze = Math.min(1, w / inner);
+    const a = LEFT * k * squeeze, b = RIGHT * k * squeeze, from = x - w / 2 - KNOB * k * squeeze, to = x + w / 2 + KNOB * k * squeeze;
+    if (to - b > from + a) g.drawImage(i, LEFT, 0, W - LEFT - RIGHT, i.naturalHeight, from + a - 0.5, y - H, to - b - from - a + 1, H);
+    g.drawImage(i, 0, 0, LEFT, i.naturalHeight, from, y - H, a, H); g.drawImage(i, W - RIGHT, 0, RIGHT, i.naturalHeight, to - b, y - H, b, H);
+    const room = to - b - from - a - 8, middle = (from + a + to - b) / 2;
+    if (title && room > 0) { let size = 21; g.font = `800 ${size}px "Baloo 2",sans-serif`; const wide = g.measureText(title).width; if (wide > room) size *= room / wide; if (size > 9) p.text(title, middle, y - 21, size); }
   }
 
   const { el, button, talker, finish, memory } = Vuon;

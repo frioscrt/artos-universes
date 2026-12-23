@@ -69,10 +69,14 @@
         g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${size}px "Be Vietnam Pro",sans-serif`;
         lines.forEach((l, i) => g.fillText(l, x, y - h + 12 + size * 0.65 + i * size * 1.3));
       },
-      halo(x, y, w, turn = 0) {
-        g.save(); g.translate(x, y); g.rotate(turn);
-        for (const [c, l] of [[INK, w * 0.17], ['#f0b440', w * 0.11], ['#ffe9a3', w * 0.035]]) { g.beginPath(); g.ellipse(0, 0, w / 2, w * 0.17, 0, 0, 7); g.strokeStyle = c; g.lineWidth = l; g.stroke(); }
-        g.restore();
+      halo(x, y, w, turn = 0) { p.thing('hao-quang', x, y, w, { turn }); },
+      // A drawn object from hinh/do, centred on (x, y), w wide.
+      thing(name, x, y, w, { turn = 0, flip, alpha = 1 } = {}) {
+        load(`do/${name}`);
+        const i = Vuon.pictureOf(`do/${name}`);
+        if (!i) return;
+        const h = w * i.naturalHeight / i.naturalWidth;
+        g.save(); g.globalAlpha *= alpha; g.translate(x, y); g.rotate(turn); if (flip) g.scale(-1, 1); g.drawImage(i, -w / 2, -h / 2, w, h); g.restore();
       },
     };
     return p;
@@ -149,9 +153,8 @@
         p.box(12, 12, 40 + `${Math.floor(api.score)}`.length * 20 + def.unit.length * 11, 46, 23, '#fffaf2', INK, 3);
         g.font = `800 32px ${FONT}`; const n = `${Math.floor(api.score)}`, wide = g.measureText(n).width;
         p.text(n, 28, 37, 32, { align: 'left' }); p.text(def.unit, 36 + wide, 38, 20, { align: 'left' });
-        if (def.lives !== 0) for (let i = 0; i < (def.lives ?? 3); i++) heart(W - 34 - i * 42, 36, i < api.lives);
+        if (def.lives !== 0) for (let i = 0; i < (def.lives ?? 3); i++) p.thing(i < api.lives ? 'tim-day' : 'tim-rong', W - 34 - i * 42, 35, 38);
       }
-      function heart(x, y, full) { g.save(); g.translate(x, y); g.beginPath(); g.moveTo(0, 14); g.bezierCurveTo(-30, -6, -12, -24, 0, -9); g.bezierCurveTo(12, -24, 30, -6, 0, 14); g.fillStyle = full ? '#e2574c' : '#3b2a3560'; g.fill(); g.strokeStyle = INK; g.lineWidth = 3.5; g.stroke(); g.restore(); }
 
       const at = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
       const live = () => game && !api.over;
@@ -169,7 +172,7 @@
       const blur = () => { last = performance.now(); if (live()) game.up?.(); };
       document.addEventListener('visibilitychange', blur);
       canvas.step = step;
-      [def.cover, def.scene, ...(def.pics || [])].filter(Boolean).forEach(load);
+      ['do/tim-day', 'do/tim-rong', 'do/hao-quang', def.cover, def.scene, ...(def.pics || [])].filter(Boolean).forEach(load);
       cover(); fit(); raf = requestAnimationFrame(frameTick);
       return () => { alive = false; cancelAnimationFrame(raf); removeEventListener('keydown', onKey); removeEventListener('keyup', onKey); removeEventListener('resize', fit); document.removeEventListener('visibilitychange', blur); };
     },

@@ -5,7 +5,7 @@
   const NEWS = ['SILAS VẪN CÒN NÓI', 'CHUYÊN GIA: NÊN NÍN', 'MƯA RÀO, NÓI RẢI RÁC', 'BÁN KHĂN, CÒN MỚI', 'CON MÈO KÊU OAN'];
 
   Vuon.quick({
-    id: 'luke-ngo', name: 'Luke ngó kìa!', cover: 'silas-het', colour: '#cfe08c', unit: 'chữ', scene: 'phong-khach', focus: 0.42, pics: ['silas-cam-ma', 'silas-so-mieng', 'luke', 'luke-quat', 'luke-khong-hao'],
+    id: 'luke-ngo', name: 'Luke ngó kìa!', cover: 'silas-het', colour: '#cfe08c', unit: 'chữ', scene: 'phong-khach', focus: 0.42, pics: ['silas-cam-ma', 'silas-so-mieng', 'luke', 'luke-quat', 'luke-khong-hao', 'luke-khong-tin', 'do/to-bao'],
     how: 'Giữ tay để Silas nói. Luke hạ tờ báo xuống thì thả ra liền. Nín lâu quá Silas cũng nổ.',
     make(api) {
       let talking = false, held = 0, full = 0, word = 0, spoken = 0, mode = 'doc', left = 2.4, caught = 0, swear = '', news = NEWS[0], halo = null, wait = 0;
@@ -46,9 +46,7 @@
             p.img(mode === 'ngo' ? (talking ? 'luke-quat' : 'luke-khong-tin') : 'luke', x, 715, 370);
             const shiver = mode === 'rung' ? Math.sin(api.time * 60) * 5 : 0, low = mode === 'ngo' ? 130 : mode === 'rung' ? 14 : 0;
             p.g.save(); p.g.translate(x + shiver, 460 + low); p.g.rotate(-0.03);
-            p.box(-118, -60, 236, 168, 6, '#f7efdc'); p.g.strokeStyle = '#b8a894'; p.g.lineWidth = 3; p.g.beginPath(); p.g.moveTo(0, -58); p.g.lineTo(0, 106);
-            for (let r = 0; r < 5; r++) for (const s of [-104, 14]) { p.g.moveTo(s, 8 + r * 19); p.g.lineTo(s + 90 - (r === 4 ? 34 : 0), 8 + r * 19); } p.g.stroke();
-            p.text(news, 0, -30, 19); p.g.restore();
+            p.thing('to-bao', 0, 24, 274); p.text(news, 0, -21, 20); p.g.restore();
             if (mode === 'rung') p.text('?', x + 100, 350, 70, { fill: '#ffd45c', line: '#3b2a35' });
             if (mode === 'ngo') p.text('!', x + 100, 350, 80, { fill: '#ff8a7c', line: '#3b2a35' });
           }
@@ -58,7 +56,7 @@
   });
 
   Vuon.quick({
-    id: 'hao-quang', name: 'Hứng hào quang', cover: 'luke-quat', colour: '#ffe08a', unit: 'vòng', scene: 'hanh-lang', focus: 0.5, pics: ['luke-khong-hao', 'noid', 'luke'],
+    id: 'hao-quang', name: 'Hứng hào quang', cover: 'luke-quat', colour: '#ffe08a', unit: 'vòng', scene: 'hanh-lang', focus: 0.5, pics: ['luke-khong-hao', 'noid', 'luke', 'do/giay'],
     how: 'Luke chửi câu nào, hào quang rớt câu đó. Kéo Noid qua lại mà hứng. Giày bùn thì né ra.',
     make(api) {
       const CURSE = ['Ô lịt pẹ!', 'Cái gì nữa đây?!', 'Mày mất não hả?', 'Tức á!', 'Trời đất ơi!', '@#%!'];
@@ -100,7 +98,7 @@
           if (thanks > 0) p.say('Dạ đây ạ!', x, 480, { size: 22, tx: x, ty: 505 });
           for (const d of drops) {
             if (!d.boot) { p.halo(d.x, d.y, 104, Math.sin(d.turn) * 0.5); continue; }
-            const g = p.g; g.save(); g.translate(d.x, d.y); g.rotate(d.turn); g.beginPath(); g.moveTo(-24, -34); g.lineTo(10, -34); g.lineTo(12, 0); g.quadraticCurveTo(40, 4, 38, 26); g.lineTo(-26, 26); g.closePath();
+            p.thing('giay', d.x, d.y, 82, { turn: d.turn });
             g.fillStyle = '#7a5238'; g.fill(); g.strokeStyle = '#3b2a35'; g.lineWidth = 5; g.lineJoin = 'round'; g.stroke(); g.fillStyle = '#c79a62'; for (const [a, b, r] of [[22, 16, 8], [-10, 18, 7], [-8, -18, 5]]) { g.beginPath(); g.arc(a, b, r, 0, 7); g.fill(); } g.restore();
           }
         },

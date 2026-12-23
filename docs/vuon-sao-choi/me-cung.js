@@ -6,14 +6,10 @@
   const at = ([c, r]) => [24 + (c + 0.5) * CELL, 24 + (r + 0.5) * CELL];
   const same = (a, b) => key(a) === key(b);
   const line = w => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-  const TRAPS = {
-    tree: `<path d="M-6 24V2H6V24Z" fill="#9a6a4f" ${line(4)}/><path d="M0-32C24-34 34-12 22 0C16 12-16 12-22 0C-34-12-24-34 0-32Z" fill="#8fbf5f" ${line(4)}/><circle cx="-9" cy="-10" r="4.5" fill="#e2574c"/><circle cx="10" cy="-15" r="4.5" fill="#e2574c"/>`,
-    cat: `<path d="M-20 22C-28 0-16-8-17-30L-6-21H6L17-30C16-8 28 0 20 22Z" fill="#f3a65a" ${line(4)}/><circle cx="-7" cy="-9" r="3" fill="${INK}"/><circle cx="7" cy="-9" r="3" fill="${INK}"/><path d="M-4-2L0 1L4-2" fill="none" ${line(3)}/><path d="M20 20C36 18 32 2 27 0" fill="none" ${line(4)}/>`,
-    sign: `<path d="M-4 26V-8H4V26Z" fill="#9a6a4f" ${line(4)}/><path d="M-26-30H14L30-16L14-2H-26Z" fill="#fff0cf" ${line(4)}/><path d="M-16-16H10M3-22L10-16L3-10" fill="none" ${line(4)}/>`,
-  };
+  const thing = (name, x, y, size) => `<image href="${Vuon.picture(`do/${name}`)}" x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}"/>`;
+  const TRAPS = { tree: 'cay-tao', cat: 'meo', sign: 'bang-duong-tat' };
   const RULES = [['tree', 'Cây dễ leo: con ngựa leo mất.'], ['cat', 'Con mèo: Noid mắc xin lỗi nó.'], ['sign', 'Bảng "Đường tắt": Noid tin liền.']];
   const LOST = { tree: ['Cháu xin lỗi cái cây ạ.', 'Dạ con ngựa nó leo lên rồi bác ơi.'], cat: ['Xin lỗi em, anh đi ngang nhà em.', 'Dạ em mèo đi trước đi ạ.'], sign: ['Bác ơi, có đường tắt nè! Bác ơi?', 'Dạ cháu đi tắt chút xíu thôi ạ.'] };
-  const CASTLE = `<g ${line(30)}><path d="M330 960V520H1420V960Z" fill="#574a6b"/><path d="M560 960V360H1190V960Z" fill="#6a5a80"/>${[[300, 440, 190], [1260, 440, 190], [560, 250, 180], [1010, 250, 180], [760, 120, 230]].map(([x, y, w]) => `<path d="M${x} ${y + 520}V${y + 130}H${x + w}V${y + 520}Z" fill="#574a6b"/><path d="M${x - 30} ${y + 130}L${x + w / 2} ${y - 90}L${x + w + 30} ${y + 130}Z" fill="#8c2f4d"/>`).join('')}<path d="M740 960V760Q875 610 1010 760V960Z" fill="#ffd98a"/></g>`;
 
   Vuon.add({
     id: 'me-cung', name: 'Đừng để rớt mất Noid', cover: 'noid', colour: '#c4dc9a',
@@ -22,7 +18,7 @@
     open(root) {
       const voice = talker('noid', 'Dạ bác chạy trước, cháu chạy theo ạ.');
       const map = el('div'), tools = el('div', { className: 'hang' }), rules = el('div', { className: 'bay' });
-      rules.innerHTML = RULES.map(([k, t]) => `<div><svg viewBox="-36 -38 76 70">${TRAPS[k]}</svg><span>${t}</span></div>`).join('');
+      rules.innerHTML = RULES.map(([k, t]) => `<div><svg viewBox="-36 -36 72 72">${thing(TRAPS[k], 0, 0, 70)}</svg><span>${t}</span></div>`).join('');
       root.append(el('div', {}, rules, map, tools), voice.box);
       let maze, joined, traps, trail, queue, busy, lost, ended, svg, timers = [];
       const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -36,8 +32,8 @@
         const roads = (colour, width) => maze.edges.map(([a, b]) => `<path d="M${at(a)}L${at(b)}" stroke="${colour}" stroke-width="${width}" stroke-linecap="round"/>`).join('');
         const [ex, ey] = at(maze.end), full = CELL * SIZE + 48;
         map.innerHTML = `<svg class="ban-do" viewBox="-6 -66 ${full + 12} ${full + 72}" role="img" aria-label="Mê cung"><rect width="${full}" height="${full}" rx="40" fill="#b5d488" ${line(6)}/>
-          ${roads(INK, 58)}${roads('#ffe6c4', 49)}<g id="loi-giai"></g>${maze.traps.map(([cell, kind]) => `<g transform="translate(${at(cell)}) scale(.86)">${TRAPS[kind]}</g>`).join('')}
-          <svg x="${ex - 95}" y="${ey - 118}" width="190" height="150" viewBox="230 0 1290 1010">${CASTLE}</svg>
+          ${roads(INK, 58)}${roads('#ffe6c4', 49)}<g id="loi-giai"></g>${maze.traps.map(([cell, kind]) => thing(TRAPS[kind], ...at(cell), 78)).join('')}
+          <image href="${Vuon.picture('do/lau-dai')}" x="${ex - 88}" y="${ey - 126}" width="176" height="162"/>
           <g class="di" id="chu-noid"><image href="${Vuon.picture('noid')}" x="-52" y="-76" width="104" height="116"/></g><g class="di" id="xe"><image href="${Vuon.picture('xe-ngua')}" x="-66" y="-52" width="132" height="83"/></g></svg>`;
         svg = map.firstChild;
         svg.onpointerdown = e => { svg.setPointerCapture(e.pointerId); aim(e, 11); };

@@ -26,7 +26,6 @@
     const speech = ['Ok nghe nè.', ...noise.slice(0, 2), sentence(moves[0], 0), ...noise.slice(2, 5), sentence(moves[1], 1), ...noise.slice(5), sentence(moves[2], 2), 'Hết. Dễ mà.'];
     return { start, moves, speech };
   }
-  const KNIGHT = 'M-29 0Q-31-14-18-19Q-22-46-4-58Q-16-54-26-45Q-37-41-36-54Q-31-76-14-91L-13-108L0-96Q33-90 26-48Q22-30 19-19Q31-14 29 0Z';
 
   Vuon.add({
     id: 'co', name: 'Silas nói gì vậy trời?', cover: 'silas', colour: '#f7c8a8',
@@ -51,11 +50,11 @@
         const S = 80, here = trail[trail.length - 1], x = c => 34 + (c + 0.5) * S, y = r => (7.5 - r) * S + 8;
         const open = over() ? [] : JUMPS.map(j => step(here, j)).filter(inside);
         let svg = `<svg class="ban" viewBox="0 0 688 690" role="group" aria-label="Bàn cờ, con mã đang ở ${squareName(here)}"><rect x="26" y="0" width="656" height="656" rx="10" fill="#b97a5c" stroke="#3b2a35" stroke-width="5"/>`;
-        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) svg += `<rect x="${x(c) - 40}" y="${y(r) - 40}" width="80" height="80" fill="${(r + c) % 2 ? '#fff0de' : '#a883b4'}"/>`;
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) svg += `<image href="${Vuon.picture((r + c) % 2 ? 'do/o-sang' : 'do/o-toi')}" x="${x(c) - 40}" y="${y(r) - 40}" width="80" height="80" preserveAspectRatio="none"/>`;
         for (let i = 0; i < 8; i++) svg += `<text x="${x(i)}" y="683" text-anchor="middle" font-size="22" font-weight="700" fill="#3b2a35">${'abcdefgh'[i]}</text><text x="11" y="${y(i) + 8}" text-anchor="middle" font-size="22" font-weight="700" fill="#3b2a35">${i + 1}</text>`;
         svg += `<polyline points="${trail.map(([c, r]) => `${x(c)},${y(r)}`)}" fill="none" stroke="#e2574c" stroke-width="8" stroke-dasharray="2 16" stroke-linecap="round"/>`;
         svg += open.map(s => `<g class="o" data-to="${s}" tabindex="0" role="button" aria-label="Đi tới ${squareName(s)}"><rect x="${x(s[0]) - 40}" y="${y(s[1]) - 40}" width="80" height="80" fill="#ffe27a" opacity=".45"/><circle cx="${x(s[0])}" cy="${y(s[1])}" r="13" fill="#e2574c" stroke="#3b2a35" stroke-width="4"/></g>`).join('');
-        svg += `<g transform="translate(${x(here[0])} ${y(here[1]) + 32}) scale(.66)"><path d="${KNIGHT}" fill="#fff" stroke="#3b2a35" stroke-width="6" stroke-linejoin="round"/><circle cx="-13" cy="-70" r="5" fill="#3b2a35"/></g></svg>`;
+        svg += `<image href="${Vuon.picture('do/ma-trang')}" x="${x(here[0]) - 40}" y="${y(here[1]) - 42}" width="80" height="78"/></svg>`;
         board.innerHTML = svg;
         board.querySelectorAll('.o').forEach(o => {
           const go = () => { trail.push(o.dataset.to.split(',').map(Number)); draw(); if (over()) judge(); };

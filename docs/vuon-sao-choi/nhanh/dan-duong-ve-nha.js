@@ -1,6 +1,5 @@
 // Story 3 quick games: chase the empty carriage; the horse climbs trees.
 {
-  const INK = '#3b2a35';
   // Noid on the horse; x is the middle of the horse, y the ground under the hooves.
   function rider(p, x, y, h, turn = 0, squash = 1) {
     const g = p.g; g.save(); g.translate(x, y); g.rotate(turn); g.scale(1 / Math.sqrt(squash), squash);
@@ -8,7 +7,7 @@
   }
 
   Vuon.quick({
-    id: 'da-vung', name: 'Dạ vững!', cover: 'xe-ngua', colour: '#c4dc9a', unit: 'mét', scene: 'duong-rung', focus: 0, pics: ['noid', 'ngua', 'luke-quat'],
+    id: 'da-vung', name: 'Dạ vững!', cover: 'xe-ngua', colour: '#c4dc9a', unit: 'mét', scene: 'duong-rung', focus: 0, pics: ['noid', 'ngua', 'luke-quat', 'do/vit', 'do/vung-bun', 'do/xe-rau', 'do/bui-hoa'],
     how: 'Chạm để ngựa nhảy, giữ lâu thì nhảy cao. Vấp ba lần là xe chạy mất tiêu.',
     make(api) {
       const GROUND = 668, KINDS = { vit: [54, 46], vung: [92, 18], rau: [84, 78], bui: [58, 62] };
@@ -45,25 +44,45 @@
           g.fillStyle = '#3b2a3535'; g.beginPath(); g.ellipse(150, GROUND + 4, 78 + y * 0.12, 11, 0, 0, 7); g.fill();
           if (y === 0) for (let i = 0; i < 3; i++) { const k = (puffs * 2.4 + i / 3) % 1; g.fillStyle = `rgba(255,244,226,${0.8 - k * 0.8})`; g.beginPath(); g.arc(88 - k * 60, GROUND - 6 - k * 16, 7 + k * 13, 0, 7); g.fill(); }
           rider(p, 150, GROUND + 8 + y - (y === 0 ? Math.abs(Math.sin(road / 26)) * 9 : 0), 245, trip > 0 ? Math.sin(trip * 30) * 0.12 : y < 0 ? v / 5200 : Math.sin(road / 26) * 0.035);
-          for (const o of things) thing(g, o, GROUND + 8, api.time);
+          for (const o of things) thing(p, o, GROUND + 8, api.time);
         },
       };
     },
   });
 
-  function thing(g, o, y, time) {
-    g.save(); g.translate(o.x, y - (o.kind === 'vit' ? Math.abs(Math.sin(time * 8 + o.hop)) * 7 : 0)); g.strokeStyle = INK; g.lineWidth = 4; g.lineJoin = 'round';
-    const blob = (x, yy, rx, ry, fill) => { g.beginPath(); g.ellipse(x, yy, rx, ry, 0, 0, 7); g.fillStyle = fill; g.fill(); g.stroke(); };
-    const shape = (pts, fill) => { g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.fillStyle = fill; g.fill(); g.stroke(); };
-    if (o.kind === 'vit') { shape([[-8, -8], [-8, 0], [2, 0]], '#f29a3c'); shape([[8, -8], [8, 0], [18, 0]], '#f29a3c'); blob(4, -22, 27, 17, '#fffaf0'); blob(-18, -46, 15, 14, '#fffaf0'); shape([[-31, -48], [-46, -43], [-31, -39]], '#f29a3c'); g.beginPath(); g.arc(-22, -49, 2.6, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(8, -24, 10, 0.2, 2.6); g.stroke(); }
-    if (o.kind === 'vung') { blob(0, 2, 50, 11, '#8a6a4f'); g.fillStyle = '#b8977a'; g.beginPath(); g.ellipse(-12, -1, 17, 3.5, 0, 0, 7); g.fill(); }
-    if (o.kind === 'rau') { for (const [x, c] of [[-24, '#8fbf5a'], [0, '#e2574c'], [24, '#8fbf5a'], [-12, '#f0a33c'], [12, '#8fbf5a']]) blob(x, -56 - (Math.abs(x) === 12 ? 12 : 0), 14, 13, c); shape([[-46, -52], [46, -52], [38, -18], [-38, -18]], '#b97b4c'); g.beginPath(); g.moveTo(-42, -36); g.lineTo(42, -36); g.stroke(); blob(-22, -9, 11, 11, '#8a5a3b'); blob(22, -9, 11, 11, '#8a5a3b'); }
-    if (o.kind === 'bui') { blob(-14, -20, 20, 19, '#7fae54'); blob(14, -20, 20, 19, '#7fae54'); blob(0, -40, 21, 20, '#94c163'); g.fillStyle = '#fff'; for (const [x, yy] of [[-10, -42], [12, -26], [-18, -18], [6, -50]]) { g.beginPath(); g.arc(x, yy, 4, 0, 7); g.fill(); } }
-    g.restore();
+  // Heights are a little more than what the horse has to clear.
+  const LOOK = { vit: ['vit', 62], vung: ['vung-bun', 38], rau: ['xe-rau', 84], bui: ['bui-hoa', 66] };
+  function thing(p, o, y, time) {
+    const [name, h] = LOOK[o.kind];
+    p.img(`do/${name}`, o.x, y + (o.kind === 'vung' ? 14 : 0) - (o.kind === 'vit' ? Math.abs(Math.sin(time * 8 + o.hop)) * 7 : 0), h);
+  }
+
+  // The trunk is one short piece repeated, every other one upside down so the bark meets.
+  function trunk(g, base) {
+    const piece = Vuon.pictureOf('do/than-cay'), root = Vuon.pictureOf('do/goc-cay');
+    if (!piece || !root) return;
+    const WIDE = 110, EDGE = 18, cut = piece.naturalHeight - 2 * EDGE, tall = WIDE * cut / piece.naturalWidth, rootW = WIDE * 1.97, rootH = rootW * (root.naturalHeight - EDGE) / root.naturalWidth, top = base - rootH;
+    for (let k = Math.max(0, Math.floor((top - 750) / tall)); top - k * tall > 0; k++) {
+      g.save(); g.translate(300, top - (k + 0.5) * tall); if (k % 2) g.scale(1, -1);
+      g.drawImage(piece, 0, EDGE, piece.naturalWidth, cut, -WIDE / 2, -tall / 2 - 0.5, WIDE, tall + 1); g.restore();
+    }
+    if (top < 750) g.drawImage(root, 0, EDGE, root.naturalWidth, root.naturalHeight - EDGE, 298 - rootW / 2, top, rootW, rootH);
+  }
+  // y is where hooves land. A dry twig snaps into two halves.
+  function twig(p, t, y) {
+    const g = p.g, w = t.w + 44;
+    if (t.kind !== 'kho') { const flower = t.kind === 'hoa'; p.thing(flower ? 'canh-hoa' : 'canh-xanh', t.x, y + w * (flower ? -0.02 : 0.03), w); return; }
+    const i = Vuon.pictureOf('do/canh-kho'), fall = t.fall || 0;
+    if (!i) return;
+    const crack = 0.486, h = w * i.naturalHeight / i.naturalWidth;
+    for (const [from, part, side] of [[0, crack, -1], [crack, 1 - crack, 1]]) {
+      g.save(); g.translate(t.x + (from + part / 2 - 0.5) * w + side * fall * 40, y + w * 0.04 + fall ** 2 * 700); g.rotate(side * fall * 2);
+      g.drawImage(i, from * i.naturalWidth, 0, part * i.naturalWidth, i.naturalHeight, -part * w / 2, -h / 2, part * w, h); g.restore();
+    }
   }
 
   Vuon.quick({
-    id: 'ngua-leo-cay', name: 'Ngựa leo cây', cover: 'ngua', colour: '#a9d3e6', unit: 'mét', lives: 0, scene: 'duong-rung', focus: 0, pics: ['noid', 'luke-khong-tin'],
+    id: 'ngua-leo-cay', name: 'Ngựa leo cây', cover: 'ngua', colour: '#a9d3e6', unit: 'mét', lives: 0, scene: 'duong-rung', focus: 0, pics: ['noid', 'luke-khong-tin', 'do/canh-xanh', 'do/canh-kho', 'do/canh-hoa', 'do/than-cay', 'do/goc-cay', 'do/tan-la', 'do/mat-trang'],
     how: 'Kéo qua lại cho ngựa đáp trúng cành. Cành khô gãy liền. Hoa vàng thì bật thiệt cao.',
     make(api) {
       const LINES = [[8, 'Cháu xin lỗi cái cây ạ.'], [30, 'Đường này hơi dốc ạ.'], [60, 'Dạ chợ ở trên này hả?'], [100, 'Cháu thấy nhà cháu rồi ạ!'], [140, 'Dạ… nó nhỏ xíu à.'], [190, 'Cháu chào ông mặt trăng ạ.'], [260, 'Mày nhớ đường xuống không?']];
@@ -94,18 +113,10 @@
           const g = p.g, up = Math.min(1, -cam / 9000), mix = (a, b) => a.map((c, i) => Math.round(c + (b[i] - c) * up)), sky = g.createLinearGradient(0, 0, 0, 750);
           sky.addColorStop(0, `rgb(${mix([168, 178, 240], [44, 27, 72])})`); sky.addColorStop(1, `rgb(${mix([255, 214, 226], [140, 96, 170])})`); g.fillStyle = sky; g.fillRect(0, 0, 600, 750);
           if (cam > -700) { g.save(); g.translate(0, -cam); g.beginPath(); g.rect(0, 0, 600, 750); g.globalAlpha = Math.max(0, 1 + cam / 700); g.clip(); p.back('duong-rung', 0); g.restore(); }
-          if (up > 0.35) { g.globalAlpha = (up - 0.35) * 1.5; g.fillStyle = '#fff3c4'; for (let i = 0; i < 26; i++) { g.beginPath(); g.arc(i * 131 % 600, ((i * 97 - cam * 0.06) % 760 + 760) % 760, 2 + i % 3, 0, 7); g.fill(); } g.beginPath(); g.arc(470, 150, 54, 0, 7); g.fill(); g.globalAlpha = 1; }
-          g.fillStyle = '#8c6048'; g.strokeStyle = INK; g.lineWidth = 5; const base = Math.min(900, 690 - cam); g.beginPath(); g.moveTo(248, -10); g.lineTo(248, base - 60); g.quadraticCurveTo(244, base, 190, base); g.lineTo(410, base); g.quadraticCurveTo(356, base, 352, base - 60); g.lineTo(352, -10); g.fill(); g.stroke();
-          g.strokeStyle = '#6f4a38'; g.lineWidth = 4; for (let i = 0; i < 12; i++) { const yy = ((i * 83 - cam) % 900 + 900) % 900 - 60; if (yy > base - 90) continue; g.beginPath(); g.moveTo(270 + i * 37 % 60, yy); g.lineTo(272 + i * 37 % 60, yy + 40); g.stroke(); }
-          for (const [lx, ly, r, k] of leaves) { const yy = ((ly - cam * k) % 900 + 900) % 900 - 70; g.globalAlpha = 0.34; g.fillStyle = up > 0.5 ? '#5d7a63' : '#86b36a'; g.beginPath(); g.arc(lx, yy, r, 0, 7); g.arc(lx + r * 0.9, yy + 8, r * 0.75, 0, 7); g.fill(); } g.globalAlpha = 1;
-          for (const t of twigs) {
-            g.save(); g.translate(t.x, t.y - cam + (t.dip || 0) * 9 + (t.fall || 0) ** 2 * 700); g.rotate((t.fall || 0) * 1.4); g.lineCap = 'round';
-            const dry = t.kind === 'kho', w = t.w / 2; for (const [c, l] of [[INK, 22], [dry ? '#c9b39a' : '#9a6a4c', 14]]) { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.moveTo(-w, 10); g.quadraticCurveTo(0, 4, w, 10); if (dry) { g.moveTo(-10, 6); g.lineTo(-22, -12); } g.stroke(); }
-            if (!dry) for (const s of [-w, w, -w * 0.45, w * 0.5]) { g.beginPath(); g.ellipse(s, 4, 19, 12, s > 0 ? 0.5 : -0.5, 0, 7); g.fillStyle = '#8dbf5f'; g.fill(); g.strokeStyle = INK; g.lineWidth = 3.5; g.stroke(); }
-            if (dry) { g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(-4, 0); g.lineTo(4, 7); g.lineTo(-3, 13); g.stroke(); }
-            if (t.kind === 'hoa') { for (let a = 0; a < 5; a++) { g.beginPath(); g.arc(Math.cos(a * 1.257) * 14, -10 + Math.sin(a * 1.257) * 14, 11, 0, 7); g.fillStyle = '#ffd45c'; g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); } g.beginPath(); g.arc(0, -10, 8, 0, 7); g.fillStyle = '#e2574c'; g.fill(); }
-            g.restore();
-          }
+          if (up > 0.35) { g.globalAlpha = (up - 0.35) * 1.5; g.fillStyle = '#fff3c4'; for (let i = 0; i < 26; i++) { g.beginPath(); g.arc(i * 131 % 600, ((i * 97 - cam * 0.06) % 760 + 760) % 760, 2 + i % 3, 0, 7); g.fill(); } p.thing('mat-trang', 470, 150, 116); g.globalAlpha = 1; }
+          for (const [lx, ly, r, k] of leaves) p.thing('tan-la', lx, ((ly - cam * k) % 900 + 900) % 900 - 70, r * 2.8, { alpha: 0.4 });
+          trunk(g, 690 - cam);
+          for (const t of twigs) twig(p, t, t.y - cam + (t.dip || 0) * 9);
           rider(p, x, y - cam + 6, 190, turn, v < -700 ? 1.07 : 1);
           if (lineFor > 0) p.say(line, x + (x > 300 ? -120 : 120), y - cam - 170, { width: 240, size: 22, tx: x, ty: y - cam - 150 });
         },

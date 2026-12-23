@@ -1,19 +1,17 @@
 // Story 5 quick games: serve the queue while Noah shouts nonsense; balance a bucket of ginger tea.
 {
   const INK = '#3b2a35';
-  const DRINKS = [['Trà sữa', '#d9b08c'], ['Trà gừng', '#e8a63a'], ['Cà phê', '#6b4636'], ['Nước chanh', '#e3ea8a']], SIZES = ['nhỏ', 'lớn'];
-  // A cup standing on y, h tall.
-  function cup(p, x, y, h, colour, { turn = 0, full = 1 } = {}) {
-    const g = p.g, w = h * 0.92; g.save(); g.translate(x, y); g.rotate(turn); g.lineJoin = 'round'; g.strokeStyle = INK; g.lineWidth = Math.max(3, h * 0.045);
-    g.beginPath(); g.ellipse(w * 0.53, -h * 0.52, w * 0.2, h * 0.24, 0, 0, 7); g.lineWidth = h * 0.15; g.stroke(); g.strokeStyle = '#fffaf2'; g.lineWidth = h * 0.075; g.stroke(); g.strokeStyle = INK; g.lineWidth = Math.max(3, h * 0.045);
-    g.beginPath(); g.moveTo(-w / 2, -h); g.lineTo(w / 2, -h); g.lineTo(w * 0.42, -h * 0.12); g.quadraticCurveTo(w * 0.4, 0, w * 0.28, 0); g.lineTo(-w * 0.28, 0); g.quadraticCurveTo(-w * 0.4, 0, -w * 0.42, -h * 0.12); g.closePath(); g.fillStyle = '#fffaf2'; g.fill(); g.stroke();
-    g.beginPath(); g.ellipse(0, -h, w / 2, h * 0.13, 0, 0, 7); g.fillStyle = '#eadfce'; g.fill(); g.stroke();
-    if (full > 0.03) { g.beginPath(); g.ellipse(0, -h + h * 0.03 * (1 - full), w * 0.44 * (0.72 + full * 0.28), h * 0.095 * (0.72 + full * 0.28), 0, 0, 7); g.fillStyle = colour; g.fill(); }
-    g.fillStyle = '#d9a441'; g.fillRect(-w * 0.445, -h * 0.78, w * 0.89, h * 0.05); g.restore();
+  const DRINKS = [['Trà sữa', 'tra-sua'], ['Trà gừng', 'tra-gung'], ['Cà phê', 'ca-phe'], ['Nước chanh', 'nuoc-chanh']], SIZES = ['nhỏ', 'lớn'];
+  // A cup standing on y, h tall; x is the middle of the cup without its handle. full runs from 1 down to 0.
+  function cup(p, x, y, h, drink, { turn = 0, full = 1 } = {}) {
+    const g = p.g; g.save(); g.translate(x, y); g.rotate(turn);
+    if (full < 1) p.thing('ly-khong', h * 0.15, -h / 2, h * 1.13);
+    if (full > 0) p.thing(drink, h * 0.15, -h / 2, h * 1.13, { alpha: Math.sqrt(full) });
+    g.restore();
   }
 
   Vuon.quick({
-    id: 'gio-cao-diem', name: 'Giờ cao điểm', cover: 'noah-het', colour: '#ffd98f', unit: 'ly', scene: 'quay-tra', focus: 0.35, pics: ['luke', 'clevia', 'silas', 'sylvie', 'riina', 'noid', 'leon', 'leon-nghien', 'noah', 'noah-khay', 'noah-chao'],
+    id: 'gio-cao-diem', name: 'Giờ cao điểm', cover: 'noah-het', colour: '#ffd98f', unit: 'ly', scene: 'quay-tra', focus: 0.35, pics: ['luke', 'clevia', 'silas', 'sylvie', 'riina', 'noid', 'leon', 'leon-nghien', 'noah', 'noah-khay', 'noah-chao', 'do/ly-khong', ...DRINKS.map(d => `do/${d[1]}`)],
     how: 'Bấm món, rồi bấm cỡ ly. Pha đúng là khách tự lấy. Coi bong bóng của khách, đừng nghe Noah hét.',
     make(api) {
       const WHO = ['luke', 'clevia', 'silas', 'sylvie', 'riina', 'noid', 'leon'], SPOT = [110, 300, 490];
@@ -55,8 +53,8 @@
             p.box(x - 60, 214, 120, 16, 8, '#fffaf2', INK, 3); g.fillStyle = cross ? '#e2574c' : '#b9d46a'; g.beginPath(); g.roundRect(x - 57, 217, 114 * Math.max(0, o.left / o.span), 10, 5); g.fill();
           });
           g.fillStyle = '#8a5540'; g.fillRect(0, 478, 600, 272); g.fillStyle = '#a86d50'; g.fillRect(0, 478, 600, 18); g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 478); g.lineTo(600, 478); g.moveTo(0, 497); g.lineTo(600, 497); g.stroke();
-          DRINKS.forEach(([name, colour], i) => { const x = 12 + i * 144, on = drink === i; p.box(x + 3, 508 + (on ? 4 : 0), 138, 124, 22, on ? '#ffe27a' : '#fffaf2'); cup(p, x + 68, 590 + (on ? 4 : 0), 58, colour); p.text(name, x + 72, 612 + (on ? 4 : 0), 23); });
-          SIZES.forEach((s, i) => { p.box(15 + i * 288, 644, 282, 94, 28, drink < 0 ? '#c9b5a6' : i ? '#f0a08f' : '#b9d46a'); cup(p, (i ? 70 : 90) + i * 288, i ? 726 : 714, i ? 66 : 38, drink < 0 ? '#eadfce' : DRINKS[drink][1]); p.text(`Ly ${s}`, 190 + i * 288, 693, 36); });
+          DRINKS.forEach(([name, look], i) => { const x = 12 + i * 144, on = drink === i; p.box(x + 3, 508 + (on ? 4 : 0), 138, 124, 22, on ? '#ffe27a' : '#fffaf2'); cup(p, x + 68, 590 + (on ? 4 : 0), 66, look); p.text(name, x + 72, 612 + (on ? 4 : 0), 23); });
+          SIZES.forEach((s, i) => { p.box(15 + i * 288, 644, 282, 94, 28, drink < 0 ? '#c9b5a6' : i ? '#f0a08f' : '#b9d46a'); cup(p, (i ? 70 : 90) + i * 288, i ? 726 : 714, i ? 66 : 38, drink < 0 ? 'ly-khong' : DRINKS[drink][1]); p.text(`Ly ${s}`, 190 + i * 288, 693, 36); });
           if (noahFor > 0) { const k = Math.min(1, (1.7 - noahFor) * 6); p.img('noah-het', 40 - (1 - k) * 160, 520, 220); p.say(noah, 330, 372, { width: 330, size: 29, tx: 110, ty: 365, fill: '#fff3b8' }); }
         },
       };
@@ -64,7 +62,7 @@
   });
 
   Vuon.quick({
-    id: 'khay-mop', name: 'Khay móp', cover: 'noah-khay', colour: '#f3bfa0', unit: 'ly tới nơi', lives: 0, scene: 'hanh-lang', focus: 0.5, pics: ['noah-het', 'noah-chao', 'leon', 'leon-uong', 'leon-nghien', 'luke-quat', 'silas'],
+    id: 'khay-mop', name: 'Khay móp', cover: 'noah-khay', colour: '#f3bfa0', unit: 'ly tới nơi', lives: 0, scene: 'hanh-lang', focus: 0.5, pics: ['noah-het', 'noah-chao', 'leon', 'leon-uong', 'leon-nghien', 'luke-quat', 'silas', 'do/khay', 'do/tra-gung', 'do/ly-khong'],
     how: 'Kéo qua trái phải để giữ cái khay cho thăng bằng. Bưng ly trà gừng tới chỗ Leon mà đừng để đổ.',
     make(api) {
       const LONG = 100;
@@ -93,8 +91,8 @@
           const nx = sips > 0 ? 180 : 300; p.img(sips > 0 ? 'noah-chao' : 'noah-het', nx, 738 - Math.abs(step) * 8, 320, { turn: step * 0.035 + (sips > 0 ? 0 : tilt * 0.12) });
           if (sips > 0) { p.say(words, 430, 385, { size: 28, tx: 440, ty: 420 }); return; }
           g.save(); g.translate(nx, 424 - Math.abs(step) * 8); g.rotate(tilt);
-          cup(p, slide * 60, -14, 190, '#e8a63a', { full: Math.max(0, tea), turn: slide * 0.5 });
-          g.beginPath(); g.moveTo(-150, -22); g.quadraticCurveTo(-96, 6, -40, 0); g.quadraticCurveTo(0, 10, 50, -2); g.quadraticCurveTo(104, 6, 150, -20); g.lineTo(120, 10); g.quadraticCurveTo(0, 32, -122, 10); g.closePath(); g.fillStyle = '#b9b4c4'; g.fill(); g.strokeStyle = INK; g.lineWidth = 5; g.lineJoin = 'round'; g.stroke(); g.strokeStyle = '#e9e6f0'; g.lineWidth = 4; g.beginPath(); g.moveTo(-104, 6); g.quadraticCurveTo(-30, 18, 20, 12); g.stroke(); g.restore();
+          p.thing('khay', 0, 0, 310);
+          cup(p, slide * 60, 14, 190, 'tra-gung', { full: Math.max(0, tea), turn: slide * 0.5 }); g.restore();
           if (wordsFor > 0) p.say(words, 130, 560, { width: 190, size: 23, tx: 215, ty: 545 });
           p.text(`Trà còn ${Math.max(0, Math.round(tea * 100))}%`, 300, 122, 25, { fill: '#fff', line: INK });
         },
