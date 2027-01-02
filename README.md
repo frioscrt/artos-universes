@@ -50,3 +50,7 @@ Chương được viết ở repo `frioscrt/artos07` (`story/ten-nguoi-khac/`, `
 ## Hội Đồng Phạm đang ẩn (18/12/2026)
 
 Clair chuyển hẳn HĐP sang comic (làm sau After Curfew comic). Bản chữ ch01–10 ẩn: `an` = 1–10 trong `truyen/hoi-dong-pham/truyen.json` và bỏ `hoi-dong-pham` khỏi `truyen/thu-tu.json` (trang chủ không còn thẻ HĐP). File nguồn và tranh vẫn giữ trong `truyen/hoi-dong-pham/`. Khi đăng comic thì thêm lại vào `thu-tu.json`.
+
+## Đội Tuyển Tôi Yêu/Yếu (từ 02/01/2027)
+
+Truyện tranh, mỗi chương khoảng 20 trang. Trang đánh số 1, 2, 3… theo thứ tự đọc. Tranh dán sát nhau (không lề giữa hai trang).

@@ -1,0 +1,28 @@
+{
+ "ten": "Đội Tuyển Tôi Yêu/Yếu",
+ "phuDe": "Ban ngày đối thủ, ban đêm đồng đội",
+ "moTa": "Luke mang tiếng bán độ, gom lại một đội không ai chịu nhận. Clevia là đường giữa của đội vô địch. Đêm nào hai đứa cũng leo rank chung, chửi nhau chung, mà không biết người kia là ai.",
+ "toi": "Clevia",
+ "phan": [
+  {
+   "ten": "Mùa 1",
+   "tu": 1,
+   "den": 12
+  }
+ ],
+ "mau": {},
+ "css": ".tranh{margin:0 -12px 0}.tranh img{border-radius:0}",
+ "an": [],
+ "anhBia": "bia/b1.webp",
+ "viTriBia": "center 60%",
+ "nhan": [
+  "Manhwa",
+  "Esport",
+  "Romcom"
+ ],
+ "mau3": {
+  "nen": "#1b2136",
+  "chu": "#f2ece6",
+  "nhan": "#e0707a"
+ }
+}
